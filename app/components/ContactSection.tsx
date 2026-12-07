@@ -98,7 +98,7 @@ export default function ContactSection() {
             </span>
             <h2
               id="contact-heading"
-              className="mt-3 font-display text-4xl leading-[1.03] font-semibold tracking-[-0.03em] text-stone-50 sm:text-6xl lg:text-7xl"
+              className="mt-3 font-display text-4xl leading-[1.03] font-semibold tracking-[-0.03em] text-[#e11d38] sm:text-6xl lg:text-7xl"
             >
               Let&rsquo;s Build Something Meaningful.
             </h2>

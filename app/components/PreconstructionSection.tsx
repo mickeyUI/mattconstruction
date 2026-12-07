@@ -91,7 +91,7 @@ function computeCenterFocus(rect: DOMRect, viewportHeight: number): number {
   const normalized = clamp(
     1 - Math.abs(rowCenter - viewportCenter) / Math.max(maxDistance, 1),
     0,
-    1
+    1,
   );
   // Smoothstep easing for a fluid peak at the center of the viewport.
   return normalized * normalized * (3 - 2 * normalized);
@@ -104,14 +104,14 @@ function computeCenterFocus(rect: DOMRect, viewportHeight: number): number {
 export default function PreconstructionSection() {
   const rowRefs = useRef<(HTMLElement | null)[]>([]);
   const textLineRefs = useRef<(HTMLElement | null)[][]>(
-    PRECONSTRUCTION_ITEMS.map(() => [])
+    PRECONSTRUCTION_ITEMS.map(() => []),
   );
   const imageRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   // Drive per-row text line lift/scale and image scale directly via rAF on scroll.
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
 
     let rafId = 0;
@@ -187,12 +187,13 @@ export default function PreconstructionSection() {
   /**
    * Registers a text line DOM node for a specific row and line slot.
    */
-  const setLineRef = (rowIdx: number, lineIdx: number) => (el: HTMLElement | null) => {
-    if (!textLineRefs.current[rowIdx]) {
-      textLineRefs.current[rowIdx] = [];
-    }
-    textLineRefs.current[rowIdx][lineIdx] = el;
-  };
+  const setLineRef =
+    (rowIdx: number, lineIdx: number) => (el: HTMLElement | null) => {
+      if (!textLineRefs.current[rowIdx]) {
+        textLineRefs.current[rowIdx] = [];
+      }
+      textLineRefs.current[rowIdx][lineIdx] = el;
+    };
 
   return (
     <section
@@ -204,7 +205,7 @@ export default function PreconstructionSection() {
         <header className="mb-14 flex flex-col items-center px-3 text-center sm:mb-20">
           <h2
             id="preconstruction-heading"
-            className="font-display text-4xl font-semibold tracking-[-0.03em] text-stone-50 sm:text-6xl lg:text-7xl"
+            className="font-display text-4xl font-semibold tracking-[-0.03em] text-[#e11d38] sm:text-6xl lg:text-7xl"
           >
             Preconstruction
           </h2>

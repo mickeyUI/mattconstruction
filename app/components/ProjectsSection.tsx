@@ -80,7 +80,7 @@ export default function ProjectsSection() {
         <header className="mb-8 flex flex-col items-center px-3 text-center sm:mb-10 sm:px-4">
           <h2
             id="selected-projects-heading"
-            className="font-display text-4xl font-semibold tracking-[-0.03em] text-stone-50 sm:text-6xl lg:text-7xl"
+            className="font-display text-4xl font-semibold tracking-[-0.03em] text-[#e11d38] sm:text-6xl lg:text-7xl"
           >
             Projects
           </h2>

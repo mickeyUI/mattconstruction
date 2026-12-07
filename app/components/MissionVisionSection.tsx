@@ -109,7 +109,7 @@ export default function MissionVisionSection() {
   // Drive word-by-word illumination and subtle background scale directly via rAF on scroll.
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
 
     let rafId = 0;
@@ -203,7 +203,7 @@ export default function MissionVisionSection() {
           />
 
           <div className="relative z-10 mx-auto max-w-5xl px-6 text-center sm:px-12">
-            <p className="mb-5 font-mono text-xs tracking-[0.2em] text-stone-400 uppercase">
+            <p className="mb-5 font-mono text-xs tracking-[0.2em] text-[#e11d38] uppercase">
               Mission &amp; Vision
             </p>
             <h2
@@ -226,7 +226,7 @@ export default function MissionVisionSection() {
             <p
               ref={subcopyRef}
               style={{ opacity: 0 }}
-              className="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-stone-300 will-change-transform sm:text-xl"
+              className="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-red-400 will-change-transform sm:text-xl"
             >
               Buildings tell our history and our purpose. They are symbols of
               our highest-reaching achievements and tangibly articulate who we
@@ -246,7 +246,9 @@ export default function MissionVisionSection() {
                 Our Mission
               </span>
               <h3 className="mt-3 font-display text-3xl font-semibold tracking-[-0.02em] text-stone-50 sm:text-4xl">
-                Great Builders, Great Leaders, Great People
+                Great <span className="text-[#e11d38]">Builders</span>, Great{" "}
+                <span className="text-[#e11d38]">Leaders</span>, Great{" "}
+                <span className="text-[#e11d38]">People</span>
               </h3>
               <p className="mt-5 text-base leading-relaxed text-stone-300/90 sm:text-lg">
                 In our early years, we were a family-owned business dedicated to
@@ -273,12 +275,14 @@ export default function MissionVisionSection() {
                 Our Vision
               </span>
               <h3 className="mt-3 font-display text-3xl font-semibold tracking-[-0.02em] text-stone-50 sm:text-4xl">
-                We Aim to Inspire the World
+                We Aim to <span className="text-[#e11d38]">Inspire</span> the
+                World
               </h3>
               <p className="mt-5 text-base leading-relaxed text-stone-300/90 sm:text-lg">
-                With every project, we push the front edge of what is possible in
-                construction. Our vision is to evolve the construction industry
-                and inspire the world through buildings that elevate society.
+                With every project, we push the front edge of what is possible
+                in construction. Our vision is to evolve the construction
+                industry and inspire the world through buildings that elevate
+                society.
               </p>
             </div>
             <div className="relative aspect-[16/10] w-full overflow-hidden border-t border-white/10">

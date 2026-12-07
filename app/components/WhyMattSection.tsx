@@ -72,7 +72,7 @@ export default function WhyMattSection() {
         <header className="mb-10 flex flex-col items-center px-3 text-center sm:mb-14">
           <h2
             id="why-matt-heading"
-            className="font-display text-4xl font-semibold tracking-[-0.03em] text-stone-50 sm:text-6xl lg:text-7xl"
+            className="font-display text-4xl font-semibold tracking-[-0.03em] text-[#e11d38] sm:text-6xl lg:text-7xl"
           >
             Why MATT
           </h2>

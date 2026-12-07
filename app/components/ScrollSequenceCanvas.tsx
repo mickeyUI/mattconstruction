@@ -15,6 +15,8 @@ export interface ScrollBeat {
   align?: "left" | "right" | "center";
   eyebrow?: string;
   heading?: string;
+  highlightedWords?: string[];
+  headingColorClass?: string;
   headingStyle?: "hero" | "editorial";
   body?: string;
 }
@@ -29,6 +31,34 @@ export interface ScrollSequenceCanvasProps {
   showFilmFilter?: boolean;
   showScrollHint?: boolean;
   lazyLoad?: boolean;
+}
+
+/**
+ * Splits a heading string and wraps any matched highlight words in MATT's accent red.
+ */
+function renderHeadingWithHighlights(
+  heading: string,
+  highlightedWords?: string[],
+) {
+  if (!highlightedWords || highlightedWords.length === 0) {
+    return heading;
+  }
+
+  const escaped = highlightedWords.map((word) =>
+    word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+  );
+  const pattern = new RegExp(`(\\b(?:${escaped.join("|")})\\b)`, "g");
+  const parts = heading.split(pattern);
+
+  return parts.map((part, index) =>
+    highlightedWords.includes(part) ? (
+      <span key={`${part}-${index}`} className="text-[#e11d38]">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
 }
 
 /**
@@ -55,7 +85,7 @@ function computeBeatStyle(
   fadeInStart: number,
   fadeInEnd: number,
   fadeOutStart: number,
-  fadeOutEnd: number
+  fadeOutEnd: number,
 ): { opacity: number; translateY: number } {
   let opacity = 1;
   let translateY = 0;
@@ -64,7 +94,7 @@ function computeBeatStyle(
     const t = clamp(
       (progress - fadeInStart) / Math.max(fadeInEnd - fadeInStart, 0.0001),
       0,
-      1
+      1,
     );
     opacity = t;
     translateY = (1 - t) * 18;
@@ -72,7 +102,7 @@ function computeBeatStyle(
     const t = clamp(
       (progress - fadeOutStart) / Math.max(fadeOutEnd - fadeOutStart, 0.0001),
       0,
-      1
+      1,
     );
     opacity = 1 - t;
     translateY = -t * 14;
@@ -88,7 +118,7 @@ function computeBeatStyle(
 function applyBeatElementStyle(
   el: HTMLDivElement | null,
   opacity: number,
-  translateY: number
+  translateY: number,
 ): void {
   if (!el) return;
   el.style.opacity = opacity.toFixed(3);
@@ -115,7 +145,7 @@ function loadImageFrame(src: string): Promise<HTMLImageElement | null> {
  */
 function findNearestLoadedFrame(
   frames: (HTMLImageElement | null)[],
-  targetIndex: number
+  targetIndex: number,
 ): HTMLImageElement | null {
   if (frames[targetIndex]) return frames[targetIndex];
 
@@ -135,7 +165,7 @@ function findNearestLoadedFrame(
 function drawCoverFrame(
   ctx: CanvasRenderingContext2D,
   canvas: HTMLCanvasElement,
-  img: HTMLImageElement
+  img: HTMLImageElement,
 ): void {
   const { width: cw, height: ch } = canvas;
   const iw = img.naturalWidth;
@@ -171,7 +201,7 @@ export default function ScrollSequenceCanvas({
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const framesRef = useRef<(HTMLImageElement | null)[]>(
-    Array(totalFrames).fill(null)
+    Array(totalFrames).fill(null),
   );
   const targetProgressRef = useRef(0);
   const currentProgressRef = useRef(0);
@@ -197,7 +227,7 @@ export default function ScrollSequenceCanvas({
           observer.disconnect();
         }
       },
-      { rootMargin: "1200px 0px" }
+      { rootMargin: "1200px 0px" },
     );
 
     observer.observe(container);
@@ -225,7 +255,7 @@ export default function ScrollSequenceCanvas({
         lastDrawnFrameRef.current ??
         findNearestLoadedFrame(
           framesRef.current,
-          Math.round(currentProgressRef.current * (totalFrames - 1))
+          Math.round(currentProgressRef.current * (totalFrames - 1)),
         );
 
       if (ctx && activeFrame) {
@@ -265,7 +295,7 @@ export default function ScrollSequenceCanvas({
       framesRef.current[index] = img;
 
       const currentTargetIdx = Math.round(
-        currentProgressRef.current * (totalFrames - 1)
+        currentProgressRef.current * (totalFrames - 1),
       );
       if (index === currentTargetIdx || lastDrawnFrameRef.current === null) {
         const canvas = canvasRef.current;
@@ -289,10 +319,10 @@ export default function ScrollSequenceCanvas({
           if (!cancelled) {
             loadedKeyframes += 1;
             setLoadProgress(
-              Math.round((loadedKeyframes / keyframeIndices.length) * 100)
+              Math.round((loadedKeyframes / keyframeIndices.length) * 100),
             );
           }
-        })
+        }),
       );
 
       if (cancelled) return;
@@ -315,7 +345,7 @@ export default function ScrollSequenceCanvas({
   // Scroll listener + rAF lerp loop to smoothly scrub frames and update text beats without re-renders.
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
 
     let rafId = 0;
@@ -353,7 +383,7 @@ export default function ScrollSequenceCanvas({
       }
 
       const frameIndex = Math.round(
-        currentProgressRef.current * (totalFrames - 1)
+        currentProgressRef.current * (totalFrames - 1),
       );
       const nextFrame = findNearestLoadedFrame(framesRef.current, frameIndex);
 
@@ -373,12 +403,12 @@ export default function ScrollSequenceCanvas({
           beat.fadeInStart,
           beat.fadeInEnd,
           beat.fadeOutStart,
-          beat.fadeOutEnd
+          beat.fadeOutEnd,
         );
         applyBeatElementStyle(
           beatRefs.current[idx] ?? null,
           style.opacity,
-          style.translateY
+          style.translateY,
         );
       });
 
@@ -473,11 +503,14 @@ export default function ScrollSequenceCanvas({
                   <h2
                     className={
                       beat.headingStyle === "hero"
-                        ? "font-display text-4xl leading-[1.03] font-semibold tracking-[-0.03em] text-stone-50 drop-shadow-sm sm:text-6xl lg:text-7xl"
-                        : "font-display text-2xl leading-[1.12] font-medium tracking-[-0.02em] text-stone-50 sm:text-4xl"
+                        ? `font-display text-4xl leading-[1.03] font-semibold tracking-[-0.03em] drop-shadow-sm sm:text-6xl lg:text-7xl ${beat.headingColorClass ?? "text-stone-50"}`
+                        : `font-display text-2xl leading-[1.12] font-medium tracking-[-0.02em] sm:text-4xl ${beat.headingColorClass ?? "text-stone-50"}`
                     }
                   >
-                    {beat.heading}
+                    {renderHeadingWithHighlights(
+                      beat.heading,
+                      beat.highlightedWords,
+                    )}
                   </h2>
                 )}
 

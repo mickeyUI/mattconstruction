@@ -10,6 +10,7 @@ export const HERO_SEQUENCE_BEATS: ScrollBeat[] = [
     align: "left",
     eyebrow: "Building Meaningful Spaces",
     heading: "Great Leaders, Great Builders, Great People",
+    highlightedWords: ["Leaders", "Builders", "People"],
     headingStyle: "hero",
   },
   {
