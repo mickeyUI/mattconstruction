@@ -3,7 +3,9 @@
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState, type MouseEvent } from "react";
+import { jumpToSection } from "./SmoothScrollProvider";
 
 const NAV_LINKS = [
   { number: "01", label: "Projects", href: "/#projects" },
@@ -18,6 +20,7 @@ const NAV_LINKS = [
  * scroll transition, section jump links, and a full-screen mobile menu overlay.
  */
 export default function Navbar() {
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -48,6 +51,45 @@ export default function Navbar() {
    */
   const closeMenu = () => setMenuOpen(false);
 
+  /**
+   * Jumps immediately to the target section when already on the homepage so re-clicking
+   * the same hash link still scrolls reliably while clearing any active Lenis inertia.
+   */
+  const handleSectionLinkClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    closeMenu();
+
+    if (pathname !== "/" || !href.startsWith("/#")) {
+      return;
+    }
+
+    event.preventDefault();
+    const sectionId = href.slice(2);
+    if (window.location.hash !== `#${sectionId}`) {
+      window.history.pushState(null, "", href);
+    }
+    jumpToSection(sectionId);
+  };
+
+  /**
+   * Jumps back to the top of the homepage when clicking the MATT logo on /.
+   */
+  const handleLogoClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    closeMenu();
+
+    if (pathname !== "/") {
+      return;
+    }
+
+    event.preventDefault();
+    if (window.location.hash) {
+      window.history.pushState(null, "", "/");
+    }
+    jumpToSection("__top__");
+  };
+
   return (
     <>
       <motion.header
@@ -64,7 +106,7 @@ export default function Navbar() {
           <Link
             href="/"
             aria-label="MATT Construction Home"
-            onClick={closeMenu}
+            onClick={handleLogoClick}
             className="relative z-50 inline-flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-200"
           >
             <Image
@@ -86,6 +128,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
+                onClick={(event) => handleSectionLinkClick(event, link.href)}
                 className="font-mono text-xs tracking-[0.16em] text-stone-300 uppercase transition-colors hover:text-red-400"
               >
                 {link.label}
@@ -94,6 +137,7 @@ export default function Navbar() {
 
             <Link
               href="/#contact"
+              onClick={(event) => handleSectionLinkClick(event, "/#contact")}
               className="border border-red-500/40 px-4 py-2 font-mono text-xs tracking-[0.16em] text-stone-100 uppercase transition-colors duration-300 hover:border-red-500 hover:bg-red-500 hover:text-white"
             >
               Contact
@@ -139,7 +183,9 @@ export default function Navbar() {
                 >
                   <Link
                     href={link.href}
-                    onClick={closeMenu}
+                    onClick={(event) =>
+                      handleSectionLinkClick(event, link.href)
+                    }
                     className="flex items-baseline justify-between py-5 text-stone-100 transition-colors hover:text-white"
                   >
                     <span className="font-display text-3xl font-semibold tracking-[-0.02em]">
