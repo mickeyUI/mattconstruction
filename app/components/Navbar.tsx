@@ -82,7 +82,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="font-mono text-xs tracking-[0.16em] text-stone-300 uppercase transition-colors hover:text-stone-50"
+                className="font-mono text-xs tracking-[0.16em] text-stone-300 uppercase transition-colors hover:text-red-400"
               >
                 {link.label}
               </Link>
@@ -90,7 +90,7 @@ export default function Navbar() {
 
             <Link
               href="/#contact"
-              className="border border-white/25 px-4 py-2 font-mono text-xs tracking-[0.16em] text-stone-100 uppercase transition-colors duration-300 hover:border-stone-100 hover:bg-stone-100 hover:text-neutral-950"
+              className="border border-red-500/40 px-4 py-2 font-mono text-xs tracking-[0.16em] text-stone-100 uppercase transition-colors duration-300 hover:border-red-500 hover:bg-red-500 hover:text-white"
             >
               Contact
             </Link>

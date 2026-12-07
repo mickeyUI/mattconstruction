@@ -1,9 +1,19 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { PROJECT_CATEGORIES, PROJECTS, type Project } from "../data/projects";
+
+/**
+ * Converts a category display name into a stable DOM-safe anchor ID.
+ */
+function toCategoryId(category: string): string {
+  return `category-${category
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "")}`;
+}
 
 /**
  * Checks whether a project belongs to the given category name.
@@ -71,122 +81,270 @@ function ArchiveProjectCard({ project }: { project: Project }) {
 }
 
 /**
- * Renders the interactive categorized projects catalog with category filter pills
- * and grouped sector sections when viewing all categories.
+ * Lazily mounts a category section's project cards once it approaches the viewport
+ * (or when explicitly forced via navigation), keeping initial DOM and image work light.
+ */
+function LazyCategorySection({
+  category,
+  projects,
+  forceMounted,
+  initiallyMounted,
+  onInView,
+}: {
+  category: string;
+  projects: Project[];
+  forceMounted: boolean;
+  initiallyMounted: boolean;
+  onInView: (category: string) => void;
+}) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [isMounted, setIsMounted] = useState(initiallyMounted || forceMounted);
+  const id = toCategoryId(category);
+
+  useEffect(() => {
+    if (forceMounted && !isMounted) {
+      setIsMounted(true);
+    }
+  }, [forceMounted, isMounted]);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    // Observer 1: lazy-mount cards 600px before entering the viewport
+    const mountObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsMounted(true);
+          mountObserver.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" }
+    );
+
+    if (!isMounted) {
+      mountObserver.observe(el);
+    }
+
+    // Observer 2: track active section for the right-side category rail
+    const activeObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            onInView(category);
+          }
+        }
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+
+    activeObserver.observe(el);
+
+    return () => {
+      mountObserver.disconnect();
+      activeObserver.disconnect();
+    };
+  }, [category, isMounted, onInView]);
+
+  return (
+    <section
+      ref={sectionRef}
+      id={id}
+      aria-labelledby={`${id}-heading`}
+      className="scroll-mt-28"
+    >
+      <div className="mb-6 flex items-baseline justify-between border-b border-white/10 pb-4">
+        <h2
+          id={`${id}-heading`}
+          className="font-display text-2xl font-semibold tracking-[-0.02em] text-stone-50 sm:text-3xl lg:text-4xl"
+        >
+          {category}
+        </h2>
+        <span className="font-mono text-[11px] tracking-[0.16em] text-stone-400 uppercase">
+          {projects.length} {projects.length === 1 ? "Project" : "Projects"}
+        </span>
+      </div>
+
+      {isMounted ? (
+        <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {projects.map((project) => (
+            <ArchiveProjectCard
+              key={`${category}-${project.slug}`}
+              project={project}
+            />
+          ))}
+        </div>
+      ) : (
+        <div
+          className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3"
+          aria-hidden="true"
+        >
+          {projects.map((project) => (
+            <div
+              key={`${category}-placeholder-${project.slug}`}
+              className="min-h-[380px] border border-white/5 bg-neutral-900/40 sm:min-h-[420px]"
+            />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+/**
+ * Renders the full categorized projects archive with lazy-mounted sector sections
+ * and a sticky, hover-to-expand vertical category navigator on the right edge.
  */
 export default function ProjectsCatalog() {
-  const [selectedCategory, setSelectedCategory] = useState<string>("All");
-
-  const activeCategories = useMemo(
+  const categoryGroups = useMemo(
     () =>
-      PROJECT_CATEGORIES.filter((cat) =>
-        PROJECTS.some((project) => matchesCategory(project, cat))
-      ),
+      PROJECT_CATEGORIES.map((category) => ({
+        category,
+        projects: PROJECTS.filter((project) =>
+          matchesCategory(project, category)
+        ),
+      })).filter((group) => group.projects.length > 0),
     []
   );
 
-  const filteredProjects = useMemo(() => {
-    if (selectedCategory === "All") {
-      return PROJECTS;
-    }
-    return PROJECTS.filter((project) => matchesCategory(project, selectedCategory));
-  }, [selectedCategory]);
+  const [activeCategory, setActiveCategory] = useState<string>(
+    categoryGroups[0]?.category ?? ""
+  );
+  const [forcedCategories, setForcedCategories] = useState<Set<string>>(
+    () => new Set()
+  );
+  const [isRailHovered, setIsRailHovered] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  /**
+   * Forces the target category section to mount and smoothly scrolls to it.
+   */
+  const scrollToCategory = (category: string) => {
+    setForcedCategories((prev) => {
+      if (prev.has(category)) return prev;
+      const next = new Set(prev);
+      next.add(category);
+      return next;
+    });
+    setActiveCategory(category);
+    setIsMobileMenuOpen(false);
+
+    // Wait one animation frame so forced mount renders before scrolling
+    requestAnimationFrame(() => {
+      const target = document.getElementById(toCategoryId(category));
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  };
 
   return (
-    <div>
-      {/* Category filter bar */}
-      <nav
-        aria-label="Project categories"
-        className="mb-12 flex flex-wrap items-center gap-2 border-y border-white/10 py-5"
+    <div className="relative">
+      {/* Sequential category sections */}
+      <div className="space-y-20 sm:space-y-28 lg:pr-12">
+        {categoryGroups.map((group, index) => (
+          <LazyCategorySection
+            key={group.category}
+            category={group.category}
+            projects={group.projects}
+            initiallyMounted={index < 2}
+            forceMounted={forcedCategories.has(group.category)}
+            onInView={setActiveCategory}
+          />
+        ))}
+      </div>
+
+      {/* Desktop sticky right-side hover-to-expand category rail */}
+      <aside
+        aria-label="Category quick navigation"
+        onMouseEnter={() => setIsRailHovered(true)}
+        onMouseLeave={() => setIsRailHovered(false)}
+        className="fixed top-1/2 right-4 z-40 hidden -translate-y-1/2 lg:block"
       >
-        <button
-          type="button"
-          onClick={() => setSelectedCategory("All")}
-          className={`cursor-pointer rounded-full border px-4 py-2 font-mono text-[11px] tracking-[0.14em] uppercase transition-colors ${
-            selectedCategory === "All"
-              ? "border-stone-100 bg-stone-100 text-neutral-950"
-              : "border-white/15 bg-white/[0.02] text-stone-300 hover:border-white/35 hover:text-stone-100"
+        <div
+          className={`flex flex-col items-end transition-all duration-300 ${
+            isRailHovered
+              ? "rounded-xl border border-white/15 bg-neutral-950/90 p-3 shadow-2xl backdrop-blur-md"
+              : "p-1"
           }`}
         >
-          All ({PROJECTS.length})
-        </button>
+          {categoryGroups.map((group) => {
+            const isActive = activeCategory === group.category;
 
-        {activeCategories.map((category) => {
-          const count = PROJECTS.filter((p) => matchesCategory(p, category)).length;
-          const isActive = selectedCategory === category;
-
-          return (
-            <button
-              key={category}
-              type="button"
-              onClick={() => setSelectedCategory(category)}
-              className={`cursor-pointer rounded-full border px-4 py-2 font-mono text-[11px] tracking-[0.14em] uppercase transition-colors ${
-                isActive
-                  ? "border-stone-100 bg-stone-100 text-neutral-950"
-                  : "border-white/15 bg-white/[0.02] text-stone-300 hover:border-white/35 hover:text-stone-100"
-              }`}
-            >
-              {category} ({count})
-            </button>
-          );
-        })}
-      </nav>
-
-      {/* Grouped by category when "All" is selected, or flat grid for a single category */}
-      {selectedCategory === "All" ? (
-        <div className="space-y-16 sm:space-y-24">
-          {activeCategories.map((category) => {
-            const categoryProjects = PROJECTS.filter((p) =>
-              matchesCategory(p, category)
-            );
             return (
-              <section key={category} aria-labelledby={`cat-${category}`}>
-                <div className="mb-6 flex items-baseline justify-between border-b border-white/10 pb-4">
-                  <h2
-                    id={`cat-${category}`}
-                    className="font-display text-2xl font-semibold tracking-[-0.02em] text-stone-50 sm:text-3xl"
+              <button
+                key={group.category}
+                type="button"
+                onClick={() => scrollToCategory(group.category)}
+                onFocus={() => setIsRailHovered(true)}
+                aria-label={`Jump to ${group.category}`}
+                className={`group/item flex w-full cursor-pointer items-center justify-end gap-3 rounded-md py-1.5 transition-colors ${
+                  isRailHovered ? "px-2.5 hover:bg-white/[0.06]" : "px-1"
+                }`}
+              >
+                {isRailHovered && (
+                  <span
+                    className={`whitespace-nowrap font-mono text-[11px] tracking-[0.12em] uppercase transition-colors ${
+                      isActive
+                        ? "font-semibold text-red-500"
+                        : "text-stone-400 group-hover/item:text-stone-100"
+                    }`}
                   >
-                    {category}
-                  </h2>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedCategory(category)}
-                    className="cursor-pointer font-mono text-[11px] tracking-[0.16em] text-stone-400 uppercase transition-colors hover:text-stone-100"
-                  >
-                    {categoryProjects.length} Projects &rarr;
-                  </button>
-                </div>
+                    {group.category}
+                  </span>
+                )}
 
-                <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
-                  {categoryProjects.map((project) => (
-                    <ArchiveProjectCard
-                      key={`${category}-${project.slug}`}
-                      project={project}
-                    />
-                  ))}
-                </div>
-              </section>
+                <span
+                  aria-hidden="true"
+                  className={`block h-[2px] shrink-0 rounded-full transition-all duration-300 ${
+                    isActive
+                      ? "w-6 bg-red-500"
+                      : "w-3 bg-white/30 group-hover/item:w-5 group-hover/item:bg-stone-300"
+                  }`}
+                />
+              </button>
             );
           })}
         </div>
-      ) : (
-        <section aria-label={selectedCategory}>
-          <div className="mb-6 flex items-baseline justify-between border-b border-white/10 pb-4">
-            <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-stone-50 sm:text-3xl">
-              {selectedCategory}
-            </h2>
-            <span className="font-mono text-[11px] tracking-[0.16em] text-stone-400 uppercase">
-              {filteredProjects.length} Projects
-            </span>
-          </div>
+      </aside>
 
-          <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {filteredProjects.map((project) => (
-              <ArchiveProjectCard key={project.slug} project={project} />
-            ))}
-          </div>
-        </section>
-      )}
+      {/* Mobile/tablet tap-to-open category index button & popover */}
+      <div className="fixed right-4 bottom-5 z-40 lg:hidden">
+        {isMobileMenuOpen && (
+          <nav
+            aria-label="Mobile category quick navigation"
+            className="mb-3 max-h-[60vh] w-64 overflow-y-auto rounded-xl border border-white/15 bg-neutral-950/95 p-2 shadow-2xl backdrop-blur-md"
+          >
+            {categoryGroups.map((group) => {
+              const isActive = activeCategory === group.category;
+              return (
+                <button
+                  key={group.category}
+                  type="button"
+                  onClick={() => scrollToCategory(group.category)}
+                  className={`flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-left font-mono text-[11px] tracking-[0.12em] uppercase transition-colors ${
+                    isActive
+                      ? "bg-red-500/15 text-red-400"
+                      : "text-stone-300 hover:bg-white/[0.06] hover:text-stone-50"
+                  }`}
+                >
+                  <span className="truncate">{group.category}</span>
+                  <span className="ml-2 opacity-60">{group.projects.length}</span>
+                </button>
+              );
+            })}
+          </nav>
+        )}
+
+        <button
+          type="button"
+          onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+          aria-expanded={isMobileMenuOpen}
+          className="ml-auto flex cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-neutral-950/90 px-4 py-2.5 font-mono text-[11px] tracking-[0.16em] text-stone-100 uppercase shadow-xl backdrop-blur-md transition-colors hover:border-white/40"
+        >
+          <span>{isMobileMenuOpen ? "Close" : "Categories"}</span>
+        </button>
+      </div>
     </div>
   );
 }

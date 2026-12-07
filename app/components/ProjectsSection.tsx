@@ -34,7 +34,7 @@ function ProjectCard({ project }: { project: Project }) {
 
       {/* Top metadata bar: location */}
       <div className="relative z-10 p-7 sm:p-10">
-        <span className="font-mono text-[11px] tracking-[0.16em] text-stone-200/90 uppercase">
+        <span className="font-mono text-[11px] tracking-[0.16em] text-red-300/90 uppercase">
           {project.location}
         </span>
       </div>
@@ -55,7 +55,7 @@ function ProjectCard({ project }: { project: Project }) {
           </ul>
         )}
 
-        <div className="mt-4 inline-flex items-center gap-2 text-xs font-medium tracking-[0.08em] text-stone-200 uppercase transition-transform duration-300 group-hover:translate-x-1">
+        <div className="mt-4 inline-flex items-center gap-2 text-xs font-medium tracking-[0.08em] text-stone-200 uppercase transition-all duration-300 group-hover:translate-x-1 group-hover:text-red-400">
           <span>Explore Project</span>
           <span aria-hidden="true">&rarr;</span>
         </div>
@@ -95,7 +95,7 @@ export default function ProjectsSection() {
         <div className="mt-12 flex justify-center sm:mt-14">
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-3 border border-white/20 bg-transparent px-8 py-4 font-mono text-xs tracking-[0.18em] text-stone-100 uppercase transition-colors duration-300 hover:border-stone-100 hover:bg-stone-100 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-200"
+            className="group inline-flex items-center gap-3 border border-red-500/35 bg-transparent px-8 py-4 font-mono text-xs tracking-[0.18em] text-stone-100 uppercase transition-colors duration-300 hover:border-red-500 hover:bg-red-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-200"
           >
             <span>More Projects</span>
             <span

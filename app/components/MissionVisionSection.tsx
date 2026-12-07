@@ -324,18 +324,24 @@ export default function MissionVisionSection() {
                   aria-pressed={isActive}
                   className={`group relative cursor-pointer text-left transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-200 ${
                     isActive
-                      ? "text-stone-50"
+                      ? "text-red-500"
                       : "text-stone-500/55 hover:text-stone-200"
                   }`}
                 >
-                  <span className="mr-1.5 align-super font-mono text-[11px] tracking-[0.14em] text-stone-500 transition-colors group-hover:text-stone-300">
+                  <span
+                    className={`mr-1.5 align-super font-mono text-[11px] tracking-[0.14em] transition-colors ${
+                      isActive
+                        ? "text-red-400"
+                        : "text-stone-500 group-hover:text-stone-300"
+                    }`}
+                  >
                     {value.number}
                   </span>
                   <span className="font-display text-3xl font-semibold tracking-[-0.03em] sm:text-5xl lg:text-6xl">
                     {value.label}
                   </span>
                   <span
-                    className={`mt-2 block h-px bg-stone-100 transition-all duration-500 ${
+                    className={`mt-2 block h-px bg-red-500 transition-all duration-500 ${
                       isActive ? "w-full opacity-100" : "w-0 opacity-0"
                     }`}
                     aria-hidden="true"
@@ -347,7 +353,7 @@ export default function MissionVisionSection() {
 
           {/* Active principle readout */}
           <div className="mt-10 flex flex-col justify-between gap-4 border-t border-white/10 pt-6 sm:mt-12 sm:flex-row sm:items-center">
-            <span className="font-mono text-xs tracking-[0.18em] text-stone-400 uppercase">
+            <span className="font-mono text-xs tracking-[0.18em] text-red-400 uppercase">
               {CORE_VALUES[activeValueIndex].number} —{" "}
               {CORE_VALUES[activeValueIndex].label}
             </span>

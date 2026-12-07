@@ -35,7 +35,7 @@ export default function ImageCarousel({
   slides,
   intervalMs = 5000,
   autoPlay = true,
-  className = "aspect-[16/10] w-full rounded-2xl border border-white/10 bg-neutral-900",
+  className = "aspect-[16/10] w-full rounded-2xl bg-neutral-900",
   sizes = "(max-width: 1024px) 100vw, 1024px",
   ariaLabel = "Project image gallery",
 }: ImageCarouselProps) {
@@ -182,7 +182,7 @@ export default function ImageCarousel({
         {activeSlide?.label ? (
           <div
             key={`label-${safeIndex}`}
-            className="rounded-full border border-white/15 bg-neutral-950/75 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.16em] text-stone-100 uppercase backdrop-blur-md transition-opacity duration-500"
+            className="rounded-full bg-neutral-950/80 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.16em] text-red-200 uppercase backdrop-blur-md transition-opacity duration-500"
           >
             {activeSlide.label}
           </div>
@@ -191,7 +191,7 @@ export default function ImageCarousel({
         )}
 
         {hasMultipleSlides && (
-          <div className="rounded-full border border-white/15 bg-neutral-950/75 px-3 py-1.5 font-mono text-[11px] tracking-[0.16em] text-stone-300 tabular-nums backdrop-blur-md">
+          <div className="rounded-full bg-neutral-950/75 px-3 py-1.5 font-mono text-[11px] tracking-[0.16em] text-stone-300 tabular-nums backdrop-blur-md">
             {formatSlideCounter(safeIndex, slideCount)}
           </div>
         )}
@@ -203,7 +203,7 @@ export default function ImageCarousel({
           <div
             role="tablist"
             aria-label="Select slide"
-            className={`flex max-w-full items-center overflow-x-auto rounded-full border border-white/15 bg-neutral-950/75 py-2.5 shadow-lg backdrop-blur-md ${
+            className={`flex max-w-full items-center overflow-x-auto rounded-full bg-neutral-950/75 py-2.5 shadow-lg backdrop-blur-md ${
               isDense ? "gap-1.5 px-3" : "gap-2 px-3.5"
             }`}
           >
@@ -229,7 +229,7 @@ export default function ImageCarousel({
                 >
                   {isActive && (
                     <span
-                      className="block h-full w-full origin-left rounded-full bg-stone-100"
+                      className="block h-full w-full origin-left rounded-full bg-red-500"
                       style={{ transform: `scaleX(${progress})` }}
                     />
                   )}
@@ -242,7 +242,7 @@ export default function ImageCarousel({
             type="button"
             onClick={togglePlay}
             aria-label={isPlaying ? "Pause slideshow" : "Play slideshow"}
-            className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-neutral-950/75 text-stone-100 shadow-lg backdrop-blur-md transition-colors duration-200 hover:border-white/30 hover:bg-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-200"
+            className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-neutral-950/75 text-stone-100 shadow-lg backdrop-blur-md transition-colors duration-200 hover:bg-neutral-900 hover:text-red-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-200"
           >
             {isPlaying ? (
               <svg

@@ -122,8 +122,10 @@ export default function WhyMattSection() {
                         </span>
                       )}
                       <span
-                        className={`font-display font-medium tracking-[-0.01em] text-stone-50 ${
-                          isActive ? "text-lg sm:text-xl" : "text-sm sm:text-base"
+                        className={`font-display font-medium tracking-[-0.01em] transition-colors ${
+                          isActive
+                            ? "text-lg text-red-500 sm:text-xl"
+                            : "text-sm text-stone-50 sm:text-base"
                         }`}
                       >
                         {pillar.title}

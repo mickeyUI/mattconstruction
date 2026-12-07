@@ -229,7 +229,7 @@ export default function PreconstructionSection() {
                 <div className="lg:col-span-6">
                   <span
                     ref={setLineRef(rowIdx, 0)}
-                    className="inline-block origin-left font-mono text-xs tracking-[0.16em] text-stone-500 will-change-transform"
+                    className="inline-block origin-left font-mono text-xs tracking-[0.16em] text-red-400 will-change-transform"
                   >
                     {item.number}
                   </span>
@@ -241,7 +241,7 @@ export default function PreconstructionSection() {
                   </h3>
                   <p
                     ref={setLineRef(rowIdx, 2)}
-                    className="mt-4 origin-left border-l border-white/25 pl-4 text-base leading-relaxed font-medium text-stone-100 will-change-transform sm:text-lg"
+                    className="mt-4 origin-left border-l-2 border-red-500/70 pl-4 text-base leading-relaxed font-medium text-stone-100 will-change-transform sm:text-lg"
                   >
                     {item.highlight}
                   </p>

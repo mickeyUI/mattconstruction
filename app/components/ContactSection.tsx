@@ -124,7 +124,7 @@ export default function ContactSection() {
                   aria-pressed={isActive}
                   className={`group flex w-full cursor-pointer items-center justify-between gap-4 py-7 text-left transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-200 sm:py-8 ${
                     isActive
-                      ? "text-stone-50"
+                      ? "text-red-500"
                       : "text-stone-500 hover:text-stone-200"
                   }`}
                 >
@@ -146,7 +146,7 @@ export default function ContactSection() {
                     aria-hidden="true"
                     className={`font-mono text-lg transition-transform duration-300 ${
                       isActive
-                        ? "translate-x-0 text-stone-100"
+                        ? "translate-x-0 text-red-500"
                         : "-translate-x-2 text-stone-600 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
                     }`}
                   >
