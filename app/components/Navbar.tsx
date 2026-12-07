@@ -1,0 +1,148 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
+const NAV_LINKS = [
+  { number: "01", label: "Projects", href: "/#projects" },
+  { number: "02", label: "Why MATT", href: "/#why-matt" },
+  { number: "03", label: "Preconstruction", href: "/#preconstruction" },
+  { number: "04", label: "VDC", href: "/#vdc" },
+  { number: "05", label: "Mission", href: "/#mission" },
+];
+
+/**
+ * Renders the fixed architectural navigation bar with the MATT logo, transparent-to-frosted
+ * scroll transition, section jump links, and a full-screen mobile menu overlay.
+ */
+export default function Navbar() {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // Toggle frosted dark header styling once the user scrolls past the top threshold.
+  useEffect(() => {
+    /**
+     * Updates scrolled state based on vertical window scroll offset.
+     */
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 40);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Lock background page scrolling while the mobile menu overlay is open.
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  /**
+   * Closes the mobile menu overlay when a navigation link is selected.
+   */
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-30 transition-all duration-300 ${
+          isScrolled
+            ? "border-b border-white/10 bg-neutral-950/80 backdrop-blur-md"
+            : "border-b border-transparent bg-gradient-to-b from-neutral-950/65 to-transparent"
+        }`}
+      >
+        <div className="mx-auto flex max-w-[1680px] items-center justify-between px-4 py-3 sm:px-8 lg:px-12">
+          <Link
+            href="/"
+            aria-label="MATT Construction Home"
+            onClick={closeMenu}
+            className="relative z-50 inline-flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-200"
+          >
+            <Image
+              src="/matt-logo.svg"
+              alt="MATT Construction"
+              width={40}
+              height={60}
+              priority
+              className="h-11 w-auto sm:h-12"
+            />
+          </Link>
+
+          {/* Desktop Navigation */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden items-center gap-7 md:flex lg:gap-9"
+          >
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="font-mono text-xs tracking-[0.16em] text-stone-300 uppercase transition-colors hover:text-stone-50"
+              >
+                {link.label}
+              </Link>
+            ))}
+
+            <Link
+              href="/#contact"
+              className="border border-white/25 px-4 py-2 font-mono text-xs tracking-[0.16em] text-stone-100 uppercase transition-colors duration-300 hover:border-stone-100 hover:bg-stone-100 hover:text-neutral-950"
+            >
+              Contact
+            </Link>
+          </nav>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="relative z-50 cursor-pointer border border-white/20 bg-neutral-950/60 px-3.5 py-2 font-mono text-[11px] tracking-[0.18em] text-stone-100 uppercase backdrop-blur-sm transition-colors hover:border-white/40 md:hidden"
+          >
+            {menuOpen ? "Close" : "Menu"}
+          </button>
+        </div>
+      </header>
+
+      {/* Full-screen Mobile Navigation Overlay */}
+      <div
+        aria-hidden={!menuOpen}
+        className={`fixed inset-0 z-40 flex flex-col justify-between bg-neutral-950/98 px-6 pt-28 pb-10 backdrop-blur-lg transition-all duration-300 md:hidden ${
+          menuOpen
+            ? "pointer-events-auto opacity-100"
+            : "pointer-events-none opacity-0"
+        }`}
+      >
+        <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-white/10 border-y border-white/10">
+          {[
+            ...NAV_LINKS,
+            { number: "06", label: "Contact", href: "/#contact" },
+          ].map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={closeMenu}
+              className="flex items-baseline justify-between py-5 text-stone-100 transition-colors hover:text-white"
+            >
+              <span className="font-display text-3xl font-semibold tracking-[-0.02em]">
+                {link.label}
+              </span>
+              <span className="font-mono text-xs tracking-[0.16em] text-stone-500">
+                {link.number}
+              </span>
+            </Link>
+          ))}
+        </nav>
+
+        <p className="font-mono text-[11px] tracking-[0.16em] text-stone-500 uppercase">
+          MATT Construction Corporation
+        </p>
+      </div>
+    </>
+  );
+}

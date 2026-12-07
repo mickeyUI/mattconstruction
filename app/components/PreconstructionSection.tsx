@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useRef } from "react";
 
 interface PreconstructionItem {
   number: string;
@@ -71,13 +74,131 @@ const PRECONSTRUCTION_ITEMS: PreconstructionItem[] = [
 ];
 
 /**
- * Renders the full-width Preconstruction section with copy on the left and photography on the right.
+ * Clamps a numeric value between min and max bounds.
+ */
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(Math.max(value, min), max);
+}
+
+/**
+ * Computes a smooth bell-curve focus factor [0, 1] that peaks at 1 when the element's
+ * center aligns with the viewport center and eases back toward 0 above and below.
+ */
+function computeCenterFocus(rect: DOMRect, viewportHeight: number): number {
+  const rowCenter = rect.top + rect.height * 0.5;
+  const viewportCenter = viewportHeight * 0.5;
+  const maxDistance = viewportHeight * 0.65;
+  const normalized = clamp(
+    1 - Math.abs(rowCenter - viewportCenter) / Math.max(maxDistance, 1),
+    0,
+    1
+  );
+  // Smoothstep easing for a fluid peak at the center of the viewport.
+  return normalized * normalized * (3 - 2 * normalized);
+}
+
+/**
+ * Renders the full-width Preconstruction section where each row's text lines lift/scale
+ * and its image scales up as it approaches the viewport center, then eases back down.
  */
 export default function PreconstructionSection() {
+  const rowRefs = useRef<(HTMLElement | null)[]>([]);
+  const textLineRefs = useRef<(HTMLElement | null)[][]>(
+    PRECONSTRUCTION_ITEMS.map(() => [])
+  );
+  const imageRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  // Drive per-row text line lift/scale and image scale directly via rAF on scroll.
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let rafId = 0;
+
+    /**
+     * Updates each Preconstruction row's text lines and image transform based on viewport center focus.
+     */
+    const updateRows = () => {
+      const viewportHeight = window.innerHeight;
+
+      rowRefs.current.forEach((row, rowIdx) => {
+        if (!row) return;
+
+        if (prefersReducedMotion) {
+          (textLineRefs.current[rowIdx] ?? []).forEach((lineEl) => {
+            if (!lineEl) return;
+            lineEl.style.opacity = "1";
+            lineEl.style.transform = "none";
+          });
+          const imgEl = imageRefs.current[rowIdx];
+          if (imgEl) {
+            imgEl.style.opacity = "1";
+            imgEl.style.transform = "scale(1)";
+          }
+          return;
+        }
+
+        const rect = row.getBoundingClientRect();
+        const focus = computeCenterFocus(rect, viewportHeight);
+
+        const lines = textLineRefs.current[rowIdx] ?? [];
+        lines.forEach((lineEl, lineIdx) => {
+          if (!lineEl) return;
+          // Slight stagger per line so heading, quote, and paragraphs cascade smoothly.
+          const lineFocus = clamp(focus * (1.06 - lineIdx * 0.04), 0, 1);
+          const liftY = -(lineFocus * 10);
+          const scale = 1 + lineFocus * 0.04;
+          const opacity = 0.48 + lineFocus * 0.52;
+
+          lineEl.style.opacity = opacity.toFixed(3);
+          lineEl.style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+        });
+
+        const imgEl = imageRefs.current[rowIdx];
+        if (imgEl) {
+          const imgScale = 0.93 + focus * 0.09;
+          const imgOpacity = 0.55 + focus * 0.45;
+          imgEl.style.opacity = imgOpacity.toFixed(3);
+          imgEl.style.transform = `scale(${imgScale.toFixed(4)})`;
+        }
+      });
+    };
+
+    /**
+     * Schedules a single rAF pass on scroll or resize events.
+     */
+    const scheduleUpdate = () => {
+      window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(updateRows);
+    };
+
+    updateRows();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  /**
+   * Registers a text line DOM node for a specific row and line slot.
+   */
+  const setLineRef = (rowIdx: number, lineIdx: number) => (el: HTMLElement | null) => {
+    if (!textLineRefs.current[rowIdx]) {
+      textLineRefs.current[rowIdx] = [];
+    }
+    textLineRefs.current[rowIdx][lineIdx] = el;
+  };
+
   return (
     <section
+      id="preconstruction"
       aria-labelledby="preconstruction-heading"
-      className="relative z-10 w-full bg-neutral-950 px-4 pt-8 pb-28 sm:px-8 sm:pt-12 sm:pb-36 lg:px-12"
+      className="relative z-10 w-full scroll-mt-20 bg-neutral-950 px-4 pt-8 pb-28 sm:px-8 sm:pt-12 sm:pb-36 lg:px-12"
     >
       <div className="mx-auto max-w-[1680px]">
         <header className="mb-14 flex flex-col items-center px-3 text-center sm:mb-20">
@@ -94,33 +215,56 @@ export default function PreconstructionSection() {
         </header>
 
         <div className="divide-y divide-white/10 border-y border-white/10">
-          {PRECONSTRUCTION_ITEMS.map((item) => (
+          {PRECONSTRUCTION_ITEMS.map((item, rowIdx) => (
             <article
               key={item.id}
               id={item.id}
-              className="scroll-mt-24 py-12 sm:py-16"
+              ref={(el) => {
+                rowRefs.current[rowIdx] = el;
+              }}
+              className="scroll-mt-24 py-14 sm:py-20"
             >
-              <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14">
-                {/* Left column: number, heading, quote, and details */}
+              <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
+                {/* Left column: number, heading, quote, and details with scroll-driven lift & scale */}
                 <div className="lg:col-span-6">
-                  <span className="font-mono text-xs tracking-[0.16em] text-stone-500">
+                  <span
+                    ref={setLineRef(rowIdx, 0)}
+                    className="inline-block origin-left font-mono text-xs tracking-[0.16em] text-stone-500 will-change-transform"
+                  >
                     {item.number}
                   </span>
-                  <h3 className="mt-2 font-display text-3xl font-semibold tracking-[-0.02em] text-stone-50 sm:text-4xl">
+                  <h3
+                    ref={setLineRef(rowIdx, 1)}
+                    className="mt-2 origin-left font-display text-3xl font-semibold tracking-[-0.02em] text-stone-50 will-change-transform sm:text-4xl"
+                  >
                     {item.title}
                   </h3>
-                  <p className="mt-4 border-l border-white/25 pl-4 text-base leading-relaxed font-medium text-stone-100 sm:text-lg">
+                  <p
+                    ref={setLineRef(rowIdx, 2)}
+                    className="mt-4 origin-left border-l border-white/25 pl-4 text-base leading-relaxed font-medium text-stone-100 will-change-transform sm:text-lg"
+                  >
                     {item.highlight}
                   </p>
                   <div className="mt-6 space-y-4 text-sm leading-relaxed text-stone-300/90 sm:text-base sm:leading-relaxed">
                     {item.paragraphs.map((paragraph, pIdx) => (
-                      <p key={pIdx}>{paragraph}</p>
+                      <p
+                        key={pIdx}
+                        ref={setLineRef(rowIdx, 3 + pIdx)}
+                        className="origin-left will-change-transform"
+                      >
+                        {paragraph}
+                      </p>
                     ))}
                   </div>
                 </div>
 
-                {/* Right column: discipline photography */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden border border-white/10 bg-neutral-900 lg:col-span-6">
+                {/* Right column: discipline photography that scales up toward viewport center */}
+                <div
+                  ref={(el) => {
+                    imageRefs.current[rowIdx] = el;
+                  }}
+                  className="relative aspect-[16/10] w-full overflow-hidden border border-white/10 bg-neutral-950 will-change-transform lg:col-span-6"
+                >
                   <Image
                     src={item.image}
                     alt={item.title}

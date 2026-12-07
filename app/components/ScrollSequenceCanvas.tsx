@@ -20,6 +20,7 @@ export interface ScrollBeat {
 }
 
 export interface ScrollSequenceCanvasProps {
+  id?: string;
   framesDir: string;
   totalFrames: number;
   ariaLabel: string;
@@ -157,6 +158,7 @@ function drawCoverFrame(
  * and scroll-choreographed text beats.
  */
 export default function ScrollSequenceCanvas({
+  id,
   framesDir,
   totalFrames,
   ariaLabel,
@@ -399,6 +401,7 @@ export default function ScrollSequenceCanvas({
 
   return (
     <section
+      id={id}
       ref={containerRef}
       aria-label={ariaLabel}
       className={`relative w-full bg-neutral-950 ${heightClass}`}

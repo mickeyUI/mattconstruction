@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { PROJECTS, type Project } from "../data/projects";
+import { FEATURED_PROJECTS, type Project } from "../data/projects";
 
 /**
  * Renders a single Apple-style full-bleed project card that links to its detail route
@@ -65,14 +65,16 @@ function ProjectCard({ project }: { project: Project }) {
 }
 
 /**
- * Renders the 2-column Apple-inspired Featured Projects grid below the scroll sequence.
+ * Renders the 2-column Apple-inspired Featured Projects grid (4 featured cards)
+ * below the scroll sequence, with a link to the full categorized projects page.
  */
 export default function ProjectsSection() {
   return (
     <div
+      id="projects"
       role="region"
       aria-labelledby="selected-projects-heading"
-      className="relative z-10 w-full bg-neutral-950 px-3 pt-8 pb-24 sm:px-5 sm:pt-12 sm:pb-32 lg:px-6"
+      className="relative z-10 w-full scroll-mt-20 bg-neutral-950 px-3 pt-8 pb-24 sm:px-5 sm:pt-12 sm:pb-32 lg:px-6"
     >
       <div className="mx-auto max-w-[1680px]">
         <header className="mb-8 flex flex-col items-center px-3 text-center sm:mb-10 sm:px-4">
@@ -85,15 +87,15 @@ export default function ProjectsSection() {
         </header>
 
         <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
-          {PROJECTS.map((project) => (
+          {FEATURED_PROJECTS.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
 
         <div className="mt-12 flex justify-center sm:mt-14">
-          <button
-            type="button"
-            className="group inline-flex cursor-pointer items-center gap-3 border border-white/20 bg-transparent px-8 py-4 font-mono text-xs tracking-[0.18em] text-stone-100 uppercase transition-colors duration-300 hover:border-stone-100 hover:bg-stone-100 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-200"
+          <Link
+            href="/projects"
+            className="group inline-flex items-center gap-3 border border-white/20 bg-transparent px-8 py-4 font-mono text-xs tracking-[0.18em] text-stone-100 uppercase transition-colors duration-300 hover:border-stone-100 hover:bg-stone-100 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-200"
           >
             <span>More Projects</span>
             <span
@@ -102,7 +104,7 @@ export default function ProjectsSection() {
             >
               &rarr;
             </span>
-          </button>
+          </Link>
         </div>
       </div>
     </div>
