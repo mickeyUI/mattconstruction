@@ -2,17 +2,40 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const TOTAL_FRAMES = 207;
 const KEYFRAME_STEP = 10;
 const BACKFILL_CONCURRENCY = 8;
 const LERP_FACTOR = 0.12;
 
+export interface ScrollBeat {
+  id: string;
+  fadeInStart: number;
+  fadeInEnd: number;
+  fadeOutStart: number;
+  fadeOutEnd: number;
+  align?: "left" | "right" | "center";
+  eyebrow?: string;
+  heading?: string;
+  headingStyle?: "hero" | "editorial";
+  body?: string;
+}
+
+export interface ScrollSequenceCanvasProps {
+  framesDir: string;
+  totalFrames: number;
+  ariaLabel: string;
+  beats: ScrollBeat[];
+  heightClass?: string;
+  showFilmFilter?: boolean;
+  showScrollHint?: boolean;
+  lazyLoad?: boolean;
+}
+
 /**
- * Builds the public URL for a 0-based frame index (maps 0..206 to frame_0001.webp..frame_0207.webp).
+ * Builds the public URL for a 0-based frame index inside the given frames directory.
  */
-function getFramePath(index: number): string {
+function getFramePath(framesDir: string, index: number): string {
   const frameNumber = String(index + 1).padStart(4, "0");
-  return `/frames/frame_${frameNumber}.webp`;
+  return `${framesDir}/frame_${frameNumber}.webp`;
 }
 
 /**
@@ -31,7 +54,7 @@ function computeBeatStyle(
   fadeInStart: number,
   fadeInEnd: number,
   fadeOutStart: number,
-  fadeOutEnd: number,
+  fadeOutEnd: number
 ): { opacity: number; translateY: number } {
   let opacity = 1;
   let translateY = 0;
@@ -40,7 +63,7 @@ function computeBeatStyle(
     const t = clamp(
       (progress - fadeInStart) / Math.max(fadeInEnd - fadeInStart, 0.0001),
       0,
-      1,
+      1
     );
     opacity = t;
     translateY = (1 - t) * 18;
@@ -48,7 +71,7 @@ function computeBeatStyle(
     const t = clamp(
       (progress - fadeOutStart) / Math.max(fadeOutEnd - fadeOutStart, 0.0001),
       0,
-      1,
+      1
     );
     opacity = 1 - t;
     translateY = -t * 14;
@@ -64,7 +87,7 @@ function computeBeatStyle(
 function applyBeatElementStyle(
   el: HTMLDivElement | null,
   opacity: number,
-  translateY: number,
+  translateY: number
 ): void {
   if (!el) return;
   el.style.opacity = opacity.toFixed(3);
@@ -91,7 +114,7 @@ function loadImageFrame(src: string): Promise<HTMLImageElement | null> {
  */
 function findNearestLoadedFrame(
   frames: (HTMLImageElement | null)[],
-  targetIndex: number,
+  targetIndex: number
 ): HTMLImageElement | null {
   if (frames[targetIndex]) return frames[targetIndex];
 
@@ -111,7 +134,7 @@ function findNearestLoadedFrame(
 function drawCoverFrame(
   ctx: CanvasRenderingContext2D,
   canvas: HTMLCanvasElement,
-  img: HTMLImageElement,
+  img: HTMLImageElement
 ): void {
   const { width: cw, height: ch } = canvas;
   const iw = img.naturalWidth;
@@ -129,26 +152,55 @@ function drawCoverFrame(
 }
 
 /**
- * Renders a full-viewport sticky HTML5 canvas that smoothly scrubs through a 207-frame WebP
- * image sequence as the user scrolls, using keyframe-first progressive preloading and rAF lerp.
+ * Renders a full-viewport sticky HTML5 canvas that smoothly scrubs through a WebP image sequence
+ * with keyframe-first progressive preloading, optional lazy IntersectionObserver activation,
+ * and scroll-choreographed text beats.
  */
-export default function ScrollSequenceCanvas() {
+export default function ScrollSequenceCanvas({
+  framesDir,
+  totalFrames,
+  ariaLabel,
+  beats,
+  heightClass = "h-[450vh]",
+  showFilmFilter = false,
+  showScrollHint = false,
+  lazyLoad = false,
+}: ScrollSequenceCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const framesRef = useRef<(HTMLImageElement | null)[]>(
-    Array(TOTAL_FRAMES).fill(null),
+    Array(totalFrames).fill(null)
   );
   const targetProgressRef = useRef(0);
   const currentProgressRef = useRef(0);
   const lastDrawnFrameRef = useRef<HTMLImageElement | null>(null);
-  const beatOneRef = useRef<HTMLDivElement>(null);
-  const beatTwoRef = useRef<HTMLDivElement>(null);
-  const beatThreeRef = useRef<HTMLDivElement>(null);
+  const beatRefs = useRef<(HTMLDivElement | null)[]>([]);
   const progressBarRef = useRef<HTMLDivElement>(null);
 
+  const [shouldPreload, setShouldPreload] = useState(!lazyLoad);
   const [loadProgress, setLoadProgress] = useState(0);
   const [isReady, setIsReady] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
+
+  // Trigger preloading for lazy sequences only when the user scrolls within 1200px of the section.
+  useEffect(() => {
+    if (!lazyLoad || shouldPreload) return;
+    const container = containerRef.current;
+    if (!container) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldPreload(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "1200px 0px" }
+    );
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [lazyLoad, shouldPreload]);
 
   // Sync canvas backing dimensions to viewport * capped DPR and redraw the active frame on resize.
   useEffect(() => {
@@ -171,7 +223,7 @@ export default function ScrollSequenceCanvas() {
         lastDrawnFrameRef.current ??
         findNearestLoadedFrame(
           framesRef.current,
-          Math.round(currentProgressRef.current * (TOTAL_FRAMES - 1)),
+          Math.round(currentProgressRef.current * (totalFrames - 1))
         );
 
       if (ctx && activeFrame) {
@@ -182,18 +234,19 @@ export default function ScrollSequenceCanvas() {
     handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  }, [totalFrames]);
 
   // Progressive keyframe-first preloader: loads frame 0 + evenly spaced keyframes immediately,
   // marks the scene ready, then backfills remaining frames in bounded concurrent batches.
   useEffect(() => {
+    if (!shouldPreload) return;
     let cancelled = false;
 
     const keyframeIndices: number[] = [];
     const remainingIndices: number[] = [];
 
-    for (let i = 0; i < TOTAL_FRAMES; i++) {
-      if (i === 0 || i === TOTAL_FRAMES - 1 || i % KEYFRAME_STEP === 0) {
+    for (let i = 0; i < totalFrames; i++) {
+      if (i === 0 || i === totalFrames - 1 || i % KEYFRAME_STEP === 0) {
         keyframeIndices.push(i);
       } else {
         remainingIndices.push(i);
@@ -204,14 +257,13 @@ export default function ScrollSequenceCanvas() {
      * Loads a single frame by index and draws it immediately if it matches the current scroll position.
      */
     const loadAndStore = async (index: number) => {
-      const img = await loadImageFrame(getFramePath(index));
+      const img = await loadImageFrame(getFramePath(framesDir, index));
       if (cancelled || !img) return;
 
       framesRef.current[index] = img;
 
-      // Draw frame 0 immediately on arrival so first paint isn't delayed by the rest of the batch.
       const currentTargetIdx = Math.round(
-        currentProgressRef.current * (TOTAL_FRAMES - 1),
+        currentProgressRef.current * (totalFrames - 1)
       );
       if (index === currentTargetIdx || lastDrawnFrameRef.current === null) {
         const canvas = canvasRef.current;
@@ -235,16 +287,15 @@ export default function ScrollSequenceCanvas() {
           if (!cancelled) {
             loadedKeyframes += 1;
             setLoadProgress(
-              Math.round((loadedKeyframes / keyframeIndices.length) * 100),
+              Math.round((loadedKeyframes / keyframeIndices.length) * 100)
             );
           }
-        }),
+        })
       );
 
       if (cancelled) return;
       setIsReady(true);
 
-      // Backfill remaining frames in small concurrent batches.
       for (let i = 0; i < remainingIndices.length; i += BACKFILL_CONCURRENCY) {
         if (cancelled) return;
         const batch = remainingIndices.slice(i, i + BACKFILL_CONCURRENCY);
@@ -257,12 +308,12 @@ export default function ScrollSequenceCanvas() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [framesDir, shouldPreload, totalFrames]);
 
-  // Scroll listener + rAF lerp loop to smoothly scrub frames without idle CPU/GPU work.
+  // Scroll listener + rAF lerp loop to smoothly scrub frames and update text beats without re-renders.
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
+      "(prefers-reduced-motion: reduce)"
     ).matches;
 
     let rafId = 0;
@@ -280,11 +331,13 @@ export default function ScrollSequenceCanvas() {
 
       const progress = clamp(-rect.top / scrollableDistance, 0, 1);
       targetProgressRef.current = progress;
-      setHasScrolled(progress > 0.015);
+      if (showScrollHint) {
+        setHasScrolled(progress > 0.015);
+      }
     };
 
     /**
-     * Smoothly interpolates toward targetProgress and redraws only when the resolved frame changes.
+     * Smoothly interpolates toward targetProgress, redraws changed frames, and syncs overlay beats.
      */
     const tick = () => {
       const target = targetProgressRef.current;
@@ -298,7 +351,7 @@ export default function ScrollSequenceCanvas() {
       }
 
       const frameIndex = Math.round(
-        currentProgressRef.current * (TOTAL_FRAMES - 1),
+        currentProgressRef.current * (totalFrames - 1)
       );
       const nextFrame = findNearestLoadedFrame(framesRef.current, frameIndex);
 
@@ -311,15 +364,21 @@ export default function ScrollSequenceCanvas() {
         }
       }
 
-      // Sync the three narrative text beats and progress hairline with interpolated scroll progress.
       const p = currentProgressRef.current;
-      const b1 = computeBeatStyle(p, 0, 0, 0.2, 0.28);
-      const b2 = computeBeatStyle(p, 0.31, 0.39, 0.6, 0.68);
-      const b3 = computeBeatStyle(p, 0.71, 0.79, 1.05, 1.1);
-
-      applyBeatElementStyle(beatOneRef.current, b1.opacity, b1.translateY);
-      applyBeatElementStyle(beatTwoRef.current, b2.opacity, b2.translateY);
-      applyBeatElementStyle(beatThreeRef.current, b3.opacity, b3.translateY);
+      beats.forEach((beat, idx) => {
+        const style = computeBeatStyle(
+          p,
+          beat.fadeInStart,
+          beat.fadeInEnd,
+          beat.fadeOutStart,
+          beat.fadeOutEnd
+        );
+        applyBeatElementStyle(
+          beatRefs.current[idx] ?? null,
+          style.opacity,
+          style.translateY
+        );
+      });
 
       if (progressBarRef.current) {
         progressBarRef.current.style.transform = `scaleY(${clamp(p, 0, 1).toFixed(4)})`;
@@ -336,39 +395,45 @@ export default function ScrollSequenceCanvas() {
       window.removeEventListener("scroll", updateTargetProgress);
       window.cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [beats, showScrollHint, totalFrames]);
 
   return (
     <section
       ref={containerRef}
-      aria-label="Construction sequence showcase"
-      className="relative h-[450vh] w-full bg-neutral-950"
+      aria-label={ariaLabel}
+      className={`relative w-full bg-neutral-950 ${heightClass}`}
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         <canvas
           ref={canvasRef}
-          className="block h-full w-full scale-[1.01] contrast-[1.08] saturate-[1.05] brightness-[0.94]"
+          className={
+            showFilmFilter
+              ? "block h-full w-full scale-[1.01] contrast-[1.08] saturate-[1.05] brightness-[0.94]"
+              : "block h-full w-full"
+          }
           aria-hidden="true"
         />
 
-        {/* Radial vignette + subtle bottom darkening for depth and edge-artifact masking */}
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(10,10,10,0.72)_100%)]"
-          aria-hidden="true"
-        />
+        {showFilmFilter && (
+          <>
+            {/* Radial vignette + fine SVG film grain to mask low-res frame compression */}
+            <div
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(10,10,10,0.72)_100%)]"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 opacity-[0.065] mix-blend-overlay"
+              style={{
+                backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
+                backgroundRepeat: "repeat",
+                backgroundSize: "180px 180px",
+              }}
+              aria-hidden="true"
+            />
+          </>
+        )}
 
-        {/* Fine SVG film grain overlay to mask WebP compression and banding */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.065] mix-blend-overlay"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
-            backgroundRepeat: "repeat",
-            backgroundSize: "180px 180px",
-          }}
-          aria-hidden="true"
-        />
-
-        {/* Soft bottom-left directional scrim for effortless text legibility over bright frames */}
+        {/* Soft bottom directional scrim for text legibility */}
         <div
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-neutral-950/85 via-neutral-950/20 to-neutral-950/30"
           aria-hidden="true"
@@ -376,51 +441,55 @@ export default function ScrollSequenceCanvas() {
 
         {/* Scroll-choreographed editorial text overlays */}
         <div className="pointer-events-none absolute inset-0 z-10 mx-auto flex max-w-7xl flex-col justify-end px-6 pb-20 sm:px-12 sm:pb-24 lg:px-16">
-          {/* Beat 1: Opening Hero Statement */}
-          <div
-            ref={beatOneRef}
-            className="absolute inset-x-6 bottom-20 max-w-4xl will-change-transform sm:inset-x-12 sm:bottom-24 lg:inset-x-16"
-          >
-            <p className="mb-3 font-display text-sm font-medium tracking-[0.14em] text-stone-300/90 uppercase sm:text-base">
-              Building Meaningful Spaces
-            </p>
-            <h1 className="font-display text-4xl leading-[1.03] font-semibold tracking-[-0.03em] text-stone-50 drop-shadow-sm sm:text-6xl lg:text-7xl">
-              Great Leaders, Great Builders, Great People
-            </h1>
-          </div>
+          {beats.map((beat, idx) => {
+            const alignmentClasses =
+              beat.align === "right"
+                ? "right-6 left-6 max-w-xl border-l border-stone-300/35 pl-5 sm:right-12 sm:left-auto sm:pl-7 lg:right-16"
+                : beat.align === "center"
+                  ? "inset-x-6 mx-auto max-w-4xl text-center sm:inset-x-12 lg:inset-x-16"
+                  : beat.headingStyle === "hero"
+                    ? "inset-x-6 max-w-4xl sm:inset-x-12 lg:inset-x-16"
+                    : "inset-x-6 max-w-2xl border-l border-stone-300/35 pl-5 sm:inset-x-12 sm:pl-7 lg:inset-x-16";
 
-          {/* Beat 2: Core Philosophy */}
-          <div
-            ref={beatTwoRef}
-            style={{ opacity: 0 }}
-            className="absolute inset-x-6 bottom-20 max-w-2xl border-l border-stone-300/35 pl-5 will-change-transform sm:inset-x-12 sm:bottom-24 sm:pl-7 lg:inset-x-16"
-          >
-            <h3 className="font-display text-2xl leading-[1.15] font-medium tracking-[-0.02em] text-stone-50 sm:text-4xl">
-              At MATT, we treat each building as our own
-            </h3>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-stone-200/90 sm:text-lg">
-              At MATT Construction, every team on every site takes a win-win
-              approach to our work. That&rsquo;s how we&rsquo;ve become one of
-              California&rsquo;s top commercial general contractors. We match
-              the owner&rsquo;s intention and the architect&rsquo;s vision to
-              the best people for the job.
-            </p>
-          </div>
+            return (
+              <div
+                key={beat.id}
+                ref={(el) => {
+                  beatRefs.current[idx] = el;
+                }}
+                style={{ opacity: idx === 0 && beat.fadeInEnd === 0 ? 1 : 0 }}
+                className={`absolute bottom-20 will-change-transform sm:bottom-24 ${alignmentClasses}`}
+              >
+                {beat.eyebrow && (
+                  <p className="mb-3 font-display text-sm font-medium tracking-[0.14em] text-stone-300/90 uppercase sm:text-base">
+                    {beat.eyebrow}
+                  </p>
+                )}
 
-          {/* Beat 3: Subcontractor Craft & Precision */}
-          <div
-            ref={beatThreeRef}
-            style={{ opacity: 0 }}
-            className="absolute right-6 bottom-20 left-6 max-w-xl border-l border-stone-300/35 pl-5 will-change-transform sm:right-12 sm:bottom-24 sm:left-auto sm:pl-7 lg:right-16"
-          >
-            <p className="text-base leading-relaxed text-stone-100/95 sm:text-xl sm:leading-relaxed">
-              As general contractors, we&rsquo;ve nurtured a deep pool of
-              subcontractor relationships over decades. We conduct extensive
-              evaluations and assess financial strength and safety records.
-              Every crew represents a well-oiled collection of the right skill
-              set and talent to see our clients&rsquo; visions come to life.
-            </p>
-          </div>
+                {beat.heading && (
+                  <h2
+                    className={
+                      beat.headingStyle === "hero"
+                        ? "font-display text-4xl leading-[1.03] font-semibold tracking-[-0.03em] text-stone-50 drop-shadow-sm sm:text-6xl lg:text-7xl"
+                        : "font-display text-2xl leading-[1.12] font-medium tracking-[-0.02em] text-stone-50 sm:text-4xl"
+                    }
+                  >
+                    {beat.heading}
+                  </h2>
+                )}
+
+                {beat.body && (
+                  <p
+                    className={`${
+                      beat.heading ? "mt-4" : ""
+                    } max-w-xl text-base leading-relaxed text-stone-200/90 sm:text-lg`}
+                  >
+                    {beat.body}
+                  </p>
+                )}
+              </div>
+            );
+          })}
         </div>
 
         {/* Minimal right-edge scroll progress hairline */}
@@ -434,37 +503,41 @@ export default function ScrollSequenceCanvas() {
           />
         </div>
 
-        {/* Minimal preloader overlay shown until initial keyframes are decoded */}
-        <div
-          className={`pointer-events-none fixed inset-0 z-20 flex flex-col items-center justify-center bg-neutral-950/85 backdrop-blur-xs transition-opacity duration-500 ${
-            isReady ? "opacity-0" : "opacity-100"
-          }`}
-          aria-live="polite"
-        >
-          <div className="w-48 overflow-hidden rounded-full bg-white/15">
-            <div
-              className="h-0.5 bg-white transition-all duration-150 ease-out"
-              style={{ width: `${loadProgress}%` }}
-            />
+        {/* Preloader overlay shown until initial keyframes are decoded */}
+        {!lazyLoad && (
+          <div
+            className={`pointer-events-none fixed inset-0 z-20 flex flex-col items-center justify-center bg-neutral-950/85 backdrop-blur-xs transition-opacity duration-500 ${
+              isReady ? "opacity-0" : "opacity-100"
+            }`}
+            aria-live="polite"
+          >
+            <div className="w-48 overflow-hidden rounded-full bg-white/15">
+              <div
+                className="h-0.5 bg-white transition-all duration-150 ease-out"
+                style={{ width: `${loadProgress}%` }}
+              />
+            </div>
+            <span className="mt-3 font-mono text-[11px] tracking-[0.22em] text-white/70 uppercase">
+              Loading {loadProgress}%
+            </span>
           </div>
-          <span className="mt-3 font-mono text-[11px] tracking-[0.22em] text-white/70 uppercase">
-            Loading {loadProgress}%
-          </span>
-        </div>
+        )}
 
         {/* Subtle scroll hint that fades away once the user starts scrolling */}
-        <div
-          className={`pointer-events-none absolute inset-x-0 bottom-8 z-10 flex flex-col items-center gap-2 transition-opacity duration-500 ${
-            isReady && !hasScrolled ? "opacity-100" : "opacity-0"
-          }`}
-        >
-          <span className="font-mono text-[10px] tracking-[0.28em] text-white/80 uppercase drop-shadow">
-            Scroll
-          </span>
-          <div className="h-7 w-px overflow-hidden bg-white/25">
-            <div className="h-1/2 w-full animate-pulse bg-white" />
+        {showScrollHint && (
+          <div
+            className={`pointer-events-none absolute inset-x-0 bottom-8 z-10 flex flex-col items-center gap-2 transition-opacity duration-500 ${
+              isReady && !hasScrolled ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <span className="font-mono text-[10px] tracking-[0.28em] text-white/80 uppercase drop-shadow">
+              Scroll
+            </span>
+            <div className="h-7 w-px overflow-hidden bg-white/25">
+              <div className="h-1/2 w-full animate-pulse bg-white" />
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );
