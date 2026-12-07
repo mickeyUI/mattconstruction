@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 
@@ -202,7 +203,12 @@ export default function PreconstructionSection() {
       className="relative z-10 w-full scroll-mt-20 bg-neutral-950 px-4 pt-8 pb-28 sm:px-8 sm:pt-12 sm:pb-36 lg:px-12"
     >
       <div className="mx-auto max-w-[1680px]">
-        <header className="mb-14 flex flex-col items-center px-3 text-center sm:mb-20">
+        <motion.header
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.3 }}
+          className="mb-14 flex flex-col items-center px-3 text-center sm:mb-20"
+        >
           <h2
             id="preconstruction-heading"
             className="font-display text-4xl font-semibold tracking-[-0.03em] text-[#e11d38] sm:text-6xl lg:text-7xl"
@@ -213,7 +219,7 @@ export default function PreconstructionSection() {
             Empowering owners to make informed decisions—paving the way for
             smooth construction, creative solutions, and cost control.
           </p>
-        </header>
+        </motion.header>
 
         <div className="divide-y divide-white/10 border-y border-white/10">
           {PRECONSTRUCTION_ITEMS.map((item, rowIdx) => (

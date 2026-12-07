@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -49,7 +50,10 @@ export default function Navbar() {
 
   return (
     <>
-      <header
+      <motion.header
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         className={`fixed inset-x-0 top-0 z-30 transition-all duration-300 ${
           isScrolled
             ? "border-b border-white/10 bg-neutral-950/80 backdrop-blur-md"
@@ -107,42 +111,54 @@ export default function Navbar() {
             {menuOpen ? "Close" : "Menu"}
           </button>
         </div>
-      </header>
+      </motion.header>
 
       {/* Full-screen Mobile Navigation Overlay */}
-      <div
-        aria-hidden={!menuOpen}
-        className={`fixed inset-0 z-40 flex flex-col justify-between bg-neutral-950/98 px-6 pt-28 pb-10 backdrop-blur-lg transition-all duration-300 md:hidden ${
-          menuOpen
-            ? "pointer-events-auto opacity-100"
-            : "pointer-events-none opacity-0"
-        }`}
-      >
-        <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-white/10 border-y border-white/10">
-          {[
-            ...NAV_LINKS,
-            { number: "06", label: "Contact", href: "/#contact" },
-          ].map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={closeMenu}
-              className="flex items-baseline justify-between py-5 text-stone-100 transition-colors hover:text-white"
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-neutral-950/98 px-6 pt-28 pb-10 backdrop-blur-lg md:hidden"
+          >
+            <nav
+              aria-label="Mobile navigation"
+              className="flex flex-col divide-y divide-white/10 border-y border-white/10"
             >
-              <span className="font-display text-3xl font-semibold tracking-[-0.02em]">
-                {link.label}
-              </span>
-              <span className="font-mono text-xs tracking-[0.16em] text-stone-500">
-                {link.number}
-              </span>
-            </Link>
-          ))}
-        </nav>
+              {[
+                ...NAV_LINKS,
+                { number: "06", label: "Contact", href: "/#contact" },
+              ].map((link, idx) => (
+                <motion.div
+                  key={link.href}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.05 + idx * 0.04, duration: 0.35 }}
+                >
+                  <Link
+                    href={link.href}
+                    onClick={closeMenu}
+                    className="flex items-baseline justify-between py-5 text-stone-100 transition-colors hover:text-white"
+                  >
+                    <span className="font-display text-3xl font-semibold tracking-[-0.02em]">
+                      {link.label}
+                    </span>
+                    <span className="font-mono text-xs tracking-[0.16em] text-stone-500">
+                      {link.number}
+                    </span>
+                  </Link>
+                </motion.div>
+              ))}
+            </nav>
 
-        <p className="font-mono text-[11px] tracking-[0.16em] text-stone-500 uppercase">
-          MATT Construction Corporation
-        </p>
-      </div>
+            <p className="font-mono text-[11px] tracking-[0.16em] text-stone-500 uppercase">
+              MATT Construction Corporation
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

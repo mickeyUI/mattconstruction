@@ -15,7 +15,9 @@ export function generateStaticParams() {
 /**
  * Builds the ordered list of dossier specification rows available for a given project.
  */
-function buildDossierSpecs(project: Project): { label: string; value: string }[] {
+function buildDossierSpecs(
+  project: Project,
+): { label: string; value: string }[] {
   const specs: { label: string; value: string }[] = [
     { label: "Location", value: project.location },
   ];
@@ -25,7 +27,10 @@ function buildDossierSpecs(project: Project): { label: string; value: string }[]
   }
 
   specs.push({
-    label: project.slug === "waldorf-astoria-beverly-hills" ? "Design Architect" : "Architect",
+    label:
+      project.slug === "waldorf-astoria-beverly-hills"
+        ? "Design Architect"
+        : "Architect",
     value: project.architect,
   });
 
@@ -47,7 +52,9 @@ function buildDossierSpecs(project: Project): { label: string; value: string }[]
 /**
  * Groups formatted award strings ("YYYY | Title") by year while preserving input order.
  */
-function groupAwardsByYear(awards: string[]): { year: string; titles: string[] }[] {
+function groupAwardsByYear(
+  awards: string[],
+): { year: string; titles: string[] }[] {
   const groups: { year: string; titles: string[] }[] = [];
   const indexByYear = new Map<string, number>();
 

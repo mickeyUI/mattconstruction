@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
@@ -240,7 +241,12 @@ export default function MissionVisionSection() {
       <div className="mx-auto max-w-[1680px] px-4 pt-12 pb-28 sm:px-8 sm:pt-16 sm:pb-36 lg:px-12">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
           {/* Mission Card */}
-          <article className="flex flex-col justify-between border border-white/10 bg-neutral-900/50">
+          <motion.article
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            className="flex flex-col justify-between border border-white/10 bg-neutral-900/50"
+          >
             <div className="p-7 sm:p-10 lg:p-12">
               <span className="font-mono text-xs tracking-[0.18em] text-stone-400 uppercase">
                 Our Mission
@@ -266,10 +272,16 @@ export default function MissionVisionSection() {
                 className="object-cover"
               />
             </div>
-          </article>
+          </motion.article>
 
           {/* Vision Card */}
-          <article className="flex flex-col justify-between border border-white/10 bg-neutral-900/50">
+          <motion.article
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ delay: 0.12 }}
+            className="flex flex-col justify-between border border-white/10 bg-neutral-900/50"
+          >
             <div className="p-7 sm:p-10 lg:p-12">
               <span className="font-mono text-xs tracking-[0.18em] text-stone-400 uppercase">
                 Our Vision
@@ -279,10 +291,9 @@ export default function MissionVisionSection() {
                 World
               </h3>
               <p className="mt-5 text-base leading-relaxed text-stone-300/90 sm:text-lg">
-                With every project, we push the front edge of what is possible
-                in construction. Our vision is to evolve the construction
-                industry and inspire the world through buildings that elevate
-                society.
+                With every project, we push the front edge of what is possible in
+                construction. Our vision is to evolve the construction industry
+                and inspire the world through buildings that elevate society.
               </p>
             </div>
             <div className="relative aspect-[16/10] w-full overflow-hidden border-t border-white/10">
@@ -294,7 +305,7 @@ export default function MissionVisionSection() {
                 className="object-cover"
               />
             </div>
-          </article>
+          </motion.article>
         </div>
 
         {/* Core Values Interactive Typographic Stage */}
@@ -344,26 +355,39 @@ export default function MissionVisionSection() {
                   <span className="font-display text-3xl font-semibold tracking-[-0.03em] sm:text-5xl lg:text-6xl">
                     {value.label}
                   </span>
-                  <span
-                    className={`mt-2 block h-px bg-red-500 transition-all duration-500 ${
-                      isActive ? "w-full opacity-100" : "w-0 opacity-0"
-                    }`}
-                    aria-hidden="true"
-                  />
+                  {isActive && (
+                    <motion.span
+                      layoutId="active-value-underline"
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      className="mt-2 block h-px w-full bg-red-500"
+                      aria-hidden="true"
+                    />
+                  )}
                 </button>
               );
             })}
           </div>
 
           {/* Active principle readout */}
-          <div className="mt-10 flex flex-col justify-between gap-4 border-t border-white/10 pt-6 sm:mt-12 sm:flex-row sm:items-center">
-            <span className="font-mono text-xs tracking-[0.18em] text-red-400 uppercase">
-              {CORE_VALUES[activeValueIndex].number} —{" "}
-              {CORE_VALUES[activeValueIndex].label}
-            </span>
-            <p className="max-w-2xl text-base leading-relaxed text-stone-200 sm:text-lg">
-              {CORE_VALUES[activeValueIndex].statement}
-            </p>
+          <div className="mt-10 border-t border-white/10 pt-6 sm:mt-12">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={CORE_VALUES[activeValueIndex].label}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+              >
+                <span className="font-mono text-xs tracking-[0.18em] text-red-400 uppercase">
+                  {CORE_VALUES[activeValueIndex].number} —{" "}
+                  {CORE_VALUES[activeValueIndex].label}
+                </span>
+                <p className="max-w-2xl text-base leading-relaxed text-stone-200 sm:text-lg">
+                  {CORE_VALUES[activeValueIndex].statement}
+                </p>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -69,25 +70,37 @@ export default function WhyMattSection() {
       className="relative z-10 w-full scroll-mt-20 bg-neutral-950 px-4 pt-8 pb-28 sm:px-8 sm:pt-12 sm:pb-36 lg:px-12"
     >
       <div className="mx-auto max-w-[1680px]">
-        <header className="mb-10 flex flex-col items-center px-3 text-center sm:mb-14">
+        <motion.header
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.3 }}
+          className="mb-10 flex flex-col items-center px-3 text-center sm:mb-14"
+        >
           <h2
             id="why-matt-heading"
             className="font-display text-4xl font-semibold tracking-[-0.03em] text-[#e11d38] sm:text-6xl lg:text-7xl"
           >
             Why MATT
           </h2>
-        </header>
+        </motion.header>
 
-        <div className="grid w-full grid-cols-1 items-center gap-8 border border-white/10 bg-neutral-900/60 p-5 sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-12">
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          className="grid w-full grid-cols-1 items-center gap-8 border border-white/10 bg-neutral-900/60 p-5 sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-12"
+        >
           {/* Left column: expandable pill stack */}
           <div className="flex flex-col items-start gap-3 lg:col-span-4">
               {WHY_PILLARS.map((pillar, index) => {
                 const isActive = index === activeIndex;
 
                 return (
-                  <div
+                  <motion.div
+                    layout
                     key={pillar.id}
-                    className={`w-full overflow-hidden border transition-all duration-500 ease-out ${
+                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                    className={`w-full overflow-hidden border transition-colors duration-300 ${
                       isActive
                         ? "border-white/20 bg-white/[0.08]"
                         : "w-fit border-white/12 bg-white/[0.04] hover:border-white/25 hover:bg-white/[0.08]"
@@ -132,23 +145,25 @@ export default function WhyMattSection() {
                       </span>
                     </button>
 
-                    {/* Smooth CSS grid-row expansion for the active pillar description */}
-                    <div
-                      className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out ${
-                        isActive
-                          ? "grid-rows-[1fr] opacity-100"
-                          : "grid-rows-[0fr] opacity-0"
-                      }`}
-                    >
-                      <div className="overflow-hidden">
-                        <div className="space-y-3 px-6 pt-1 pb-6 text-sm leading-relaxed text-stone-300 sm:text-[15px]">
-                          {pillar.paragraphs.map((paragraph, pIdx) => (
-                            <p key={pIdx}>{paragraph}</p>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                    {/* Smooth Motion accordion expansion for the active pillar description */}
+                    <AnimatePresence initial={false}>
+                      {isActive && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <div className="space-y-3 px-6 pt-1 pb-6 text-sm leading-relaxed text-stone-300 sm:text-[15px]">
+                            {pillar.paragraphs.map((paragraph, pIdx) => (
+                              <p key={pIdx}>{paragraph}</p>
+                            ))}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
                 );
               })}
           </div>
@@ -183,7 +198,7 @@ export default function WhyMattSection() {
               );
             })}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

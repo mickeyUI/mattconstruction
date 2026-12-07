@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { DM_Sans, Geist_Mono, Space_Grotesk } from "next/font/google";
+import MotionProvider from "./components/MotionProvider";
 import Navbar from "./components/Navbar";
+import SmoothScrollProvider from "./components/SmoothScrollProvider";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -30,11 +32,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${dmSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased motion-reduce:scroll-auto`}
+      className={`${spaceGrotesk.variable} ${dmSans.variable} ${geistMono.variable} antialiased`}
     >
-      <body className="min-h-full bg-neutral-950 font-sans text-stone-100">
-        <Navbar />
-        {children}
+      <body className="min-h-screen bg-neutral-950 font-sans text-stone-100">
+        <SmoothScrollProvider>
+          <MotionProvider>
+            <Navbar />
+            {children}
+          </MotionProvider>
+        </SmoothScrollProvider>
       </body>
     </html>
   );

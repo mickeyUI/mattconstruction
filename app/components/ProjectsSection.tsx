@@ -1,3 +1,6 @@
+"use client";
+
+import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { FEATURED_PROJECTS, type Project } from "../data/projects";
@@ -6,14 +9,24 @@ import { FEATURED_PROJECTS, type Project } from "../data/projects";
  * Renders a single Apple-style full-bleed project card that links to its detail route
  * and reveals award details on hover while keeping the resting state uncluttered.
  */
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   const hasAwards = project.awards.length > 0;
 
   return (
-    <Link
-      href={`/projects/${project.slug}`}
-      className="group relative flex min-h-[540px] flex-col justify-between overflow-hidden border border-white/10 bg-neutral-900 transition-colors duration-300 hover:border-white/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-200 sm:min-h-[640px] lg:min-h-[740px]"
+    <motion.div
+      initial={{ opacity: 0, y: 32 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: false, amount: 0.15 }}
+      transition={{
+        duration: 0.65,
+        delay: (index % 2) * 0.1,
+        ease: [0.22, 1, 0.36, 1],
+      }}
     >
+      <Link
+        href={`/projects/${project.slug}`}
+        className="group relative flex min-h-[540px] flex-col justify-between overflow-hidden border border-white/10 bg-neutral-900 transition-colors duration-300 hover:border-white/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-200 sm:min-h-[640px] lg:min-h-[740px]"
+      >
       <Image
         src={project.image}
         alt={`${project.title} in ${project.location}`}
@@ -61,6 +74,7 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
       </div>
     </Link>
+    </motion.div>
   );
 }
 
@@ -77,22 +91,32 @@ export default function ProjectsSection() {
       className="relative z-10 w-full scroll-mt-20 bg-neutral-950 px-3 pt-8 pb-24 sm:px-5 sm:pt-12 sm:pb-32 lg:px-6"
     >
       <div className="mx-auto max-w-[1680px]">
-        <header className="mb-8 flex flex-col items-center px-3 text-center sm:mb-10 sm:px-4">
+        <motion.header
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.3 }}
+          className="mb-8 flex flex-col items-center px-3 text-center sm:mb-10 sm:px-4"
+        >
           <h2
             id="selected-projects-heading"
             className="font-display text-4xl font-semibold tracking-[-0.03em] text-[#e11d38] sm:text-6xl lg:text-7xl"
           >
             Projects
           </h2>
-        </header>
+        </motion.header>
 
         <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
-          {FEATURED_PROJECTS.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+          {FEATURED_PROJECTS.map((project, index) => (
+            <ProjectCard key={project.slug} project={project} index={index} />
           ))}
         </div>
 
-        <div className="mt-12 flex justify-center sm:mt-14">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.4 }}
+          className="mt-12 flex justify-center sm:mt-14"
+        >
           <Link
             href="/projects"
             className="group inline-flex items-center gap-3 border border-red-500/35 bg-transparent px-8 py-4 font-mono text-xs tracking-[0.18em] text-stone-100 uppercase transition-colors duration-300 hover:border-red-500 hover:bg-red-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-200"
@@ -105,7 +129,7 @@ export default function ProjectsSection() {
               &rarr;
             </span>
           </Link>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

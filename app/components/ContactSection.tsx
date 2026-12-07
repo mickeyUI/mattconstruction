@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
 
@@ -91,7 +92,12 @@ export default function ContactSection() {
     >
       <div className="mx-auto max-w-[1680px]">
         {/* Monumental Contact Header */}
-        <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-12 lg:flex-row lg:items-end">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.25 }}
+          className="flex flex-col justify-between gap-6 border-b border-white/10 pb-12 lg:flex-row lg:items-end"
+        >
           <div>
             <span className="font-mono text-xs tracking-[0.2em] text-stone-400 uppercase">
               Contact
@@ -107,7 +113,7 @@ export default function ContactSection() {
             Three regional offices across California and Nevada—ready to partner
             from early preconstruction through final handover.
           </p>
-        </div>
+        </motion.div>
 
         {/* Interactive Office Selector (Left) + Active Office Dossier & Inquiry Form (Right) */}
         <div className="grid grid-cols-1 gap-12 py-14 lg:grid-cols-12 lg:gap-16 lg:py-20">
@@ -189,50 +195,61 @@ export default function ContactSection() {
                 aria-hidden="true"
               />
 
-              <div className="relative z-10 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
-                <div className="flex items-center justify-between gap-4">
-                  <span className="font-mono text-xs tracking-[0.18em] text-stone-300 uppercase">
-                    {activeOffice.badge}
-                  </span>
-                  <span className="font-mono text-[11px] text-stone-400">
-                    {activeOffice.coordinates}
-                  </span>
-                </div>
-
-                <h3 className="mt-4 font-display text-3xl font-semibold tracking-[-0.02em] text-stone-50">
-                  {activeOffice.name}
-                </h3>
-
-                <address className="mt-5 space-y-1 text-base leading-relaxed text-stone-200 not-italic">
-                  {activeOffice.addressLines.map((line) => (
-                    <p key={line}>{line}</p>
-                  ))}
-                </address>
-
-                <a
-                  href={activeOffice.phoneHref}
-                  className="mt-5 inline-block font-mono text-lg tracking-wide text-stone-50 transition-colors hover:text-white"
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeOffice.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative z-10 flex h-full flex-col justify-between drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
                 >
-                  {activeOffice.phoneDisplay}
-                </a>
-              </div>
+                  <div>
+                    <div className="flex items-center justify-between gap-4">
+                      <span className="font-mono text-xs tracking-[0.18em] text-stone-300 uppercase">
+                        {activeOffice.badge}
+                      </span>
+                      <span className="font-mono text-[11px] text-stone-400">
+                        {activeOffice.coordinates}
+                      </span>
+                    </div>
 
-              <div className="relative z-10 mt-8 border-t border-white/15 pt-6 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
-                <a
-                  href={activeOffice.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] text-stone-100 uppercase transition-colors hover:text-white"
-                >
-                  <span>Get Directions</span>
-                  <span
-                    aria-hidden="true"
-                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  >
-                    &#8599;
-                  </span>
-                </a>
-              </div>
+                    <h3 className="mt-4 font-display text-3xl font-semibold tracking-[-0.02em] text-stone-50">
+                      {activeOffice.name}
+                    </h3>
+
+                    <address className="mt-5 space-y-1 text-base leading-relaxed text-stone-200 not-italic">
+                      {activeOffice.addressLines.map((line) => (
+                        <p key={line}>{line}</p>
+                      ))}
+                    </address>
+
+                    <a
+                      href={activeOffice.phoneHref}
+                      className="mt-5 inline-block font-mono text-lg tracking-wide text-stone-50 transition-colors hover:text-white"
+                    >
+                      {activeOffice.phoneDisplay}
+                    </a>
+                  </div>
+
+                  <div className="mt-8 border-t border-white/15 pt-6">
+                    <a
+                      href={activeOffice.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] text-stone-100 uppercase transition-colors hover:text-white"
+                    >
+                      <span>Get Directions</span>
+                      <span
+                        aria-hidden="true"
+                        className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      >
+                        &#8599;
+                      </span>
+                    </a>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             </div>
 
             {/* Quick Inquiry Form */}
