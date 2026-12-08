@@ -12,30 +12,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "California Science Center",
     "architect": "ZGF Architects",
     "size": "205,000 SF",
-    "image": "/projects/california-science-centers-samuel-oschin-air-and-space-center/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/california-science-centers-samuel-oschin-air-and-space-center/1.jpg",
     "gallery": [
       {
-        "src": "/projects/california-science-centers-samuel-oschin-air-and-space-center/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/california-science-centers-samuel-oschin-air-and-space-center/1.jpg",
         "alt": "California Science Center’s Samuel Oschin Air and Space Center view 1",
         "label": "California Science Center’s Samuel Oschin Air and Space Center — 01"
       },
       {
-        "src": "/projects/california-science-centers-samuel-oschin-air-and-space-center/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/california-science-centers-samuel-oschin-air-and-space-center/2.jpg",
         "alt": "California Science Center’s Samuel Oschin Air and Space Center view 2",
         "label": "California Science Center’s Samuel Oschin Air and Space Center — 02"
       },
       {
-        "src": "/projects/california-science-centers-samuel-oschin-air-and-space-center/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/california-science-centers-samuel-oschin-air-and-space-center/3.jpg",
         "alt": "California Science Center’s Samuel Oschin Air and Space Center view 3",
         "label": "California Science Center’s Samuel Oschin Air and Space Center — 03"
       },
       {
-        "src": "/projects/california-science-centers-samuel-oschin-air-and-space-center/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/california-science-centers-samuel-oschin-air-and-space-center/4.jpg",
         "alt": "California Science Center’s Samuel Oschin Air and Space Center view 4",
         "label": "California Science Center’s Samuel Oschin Air and Space Center — 04"
       },
       {
-        "src": "/projects/california-science-centers-samuel-oschin-air-and-space-center/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/california-science-centers-samuel-oschin-air-and-space-center/5.jpg",
         "alt": "California Science Center’s Samuel Oschin Air and Space Center view 5",
         "label": "California Science Center’s Samuel Oschin Air and Space Center — 05"
       }
@@ -74,10 +74,10 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "The Broad",
     "architect": "Diller Scofidio + Renfro",
     "size": "50,000 SF",
-    "image": "/projects/broad-museum-expansion/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/broad-museum-expansion/1.jpg",
     "gallery": [
       {
-        "src": "/projects/broad-museum-expansion/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/broad-museum-expansion/1.jpg",
         "alt": "Broad Museum Expansion view 1",
         "label": "Broad Museum Expansion — 01"
       }
@@ -119,10 +119,10 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "location": "Los Angeles",
     "owner": "Armand Hammer Museum of Art & Cultural Center",
     "architect": "Michael Maltzan Architecture Inc.",
-    "image": "/projects/hammer-museum-seismic-phase-4/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/hammer-museum-seismic-phase-4/1.jpg",
     "gallery": [
       {
-        "src": "/projects/hammer-museum-seismic-phase-4/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/hammer-museum-seismic-phase-4/1.jpg",
         "alt": "Hammer Museum Seismic Phase 4 view 1",
         "label": "Hammer Museum Seismic Phase 4 — 01"
       }
@@ -163,20 +163,20 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "Anaheim Real Estate Partners, LLC",
     "architect": "Populous Architects",
     "size": "71,700 SF",
-    "image": "/projects/honda-encore-south-edition/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/honda-encore-south-edition/1.jpg",
     "gallery": [
       {
-        "src": "/projects/honda-encore-south-edition/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/honda-encore-south-edition/1.jpg",
         "alt": "Honda Center Encore South Edition view 1",
         "label": "Honda Center Encore South Edition — 01"
       },
       {
-        "src": "/projects/honda-encore-south-edition/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/honda-encore-south-edition/2.jpg",
         "alt": "Honda Center Encore South Edition view 2",
         "label": "Honda Center Encore South Edition — 02"
       },
       {
-        "src": "/projects/honda-encore-south-edition/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/honda-encore-south-edition/3.jpg",
         "alt": "Honda Center Encore South Edition view 3",
         "label": "Honda Center Encore South Edition — 03"
       }
@@ -220,30 +220,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "architect": "Diller Scofidio + Renfro",
     "size": "120,000 SF",
     "leedRating": "Gold",
-    "image": "/projects/broad-museum/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/broad-museum/1.jpg",
     "gallery": [
       {
-        "src": "/projects/broad-museum/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/broad-museum/1.jpg",
         "alt": "The Broad view 1",
         "label": "The Broad — 01"
       },
       {
-        "src": "/projects/broad-museum/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/broad-museum/2.jpg",
         "alt": "The Broad view 2",
         "label": "The Broad — 02"
       },
       {
-        "src": "/projects/broad-museum/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/broad-museum/3.jpg",
         "alt": "The Broad view 3",
         "label": "The Broad — 03"
       },
       {
-        "src": "/projects/broad-museum/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/broad-museum/4.jpg",
         "alt": "The Broad view 4",
         "label": "The Broad — 04"
       },
       {
-        "src": "/projects/broad-museum/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/broad-museum/5.jpg",
         "alt": "The Broad view 5",
         "label": "The Broad — 05"
       }
@@ -305,30 +305,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "Google",
     "architect": "ZGF Architects, Bastien and Associates",
     "size": "37,000 SF",
-    "image": "/projects/youtube-sound-stages/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/youtube-sound-stages/1.jpg",
     "gallery": [
       {
-        "src": "/projects/youtube-sound-stages/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/youtube-sound-stages/1.jpg",
         "alt": "YouTube Sound Stages view 1",
         "label": "YouTube Sound Stages — 01"
       },
       {
-        "src": "/projects/youtube-sound-stages/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/youtube-sound-stages/2.jpg",
         "alt": "YouTube Sound Stages view 2",
         "label": "YouTube Sound Stages — 02"
       },
       {
-        "src": "/projects/youtube-sound-stages/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/youtube-sound-stages/3.jpg",
         "alt": "YouTube Sound Stages view 3",
         "label": "YouTube Sound Stages — 03"
       },
       {
-        "src": "/projects/youtube-sound-stages/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/youtube-sound-stages/4.jpg",
         "alt": "YouTube Sound Stages view 4",
         "label": "YouTube Sound Stages — 04"
       },
       {
-        "src": "/projects/youtube-sound-stages/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/youtube-sound-stages/5.jpg",
         "alt": "YouTube Sound Stages view 5",
         "label": "YouTube Sound Stages — 05"
       }
@@ -370,30 +370,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "location": "Los Angeles, CA",
     "owner": "Academy of Motion Picture Arts and Sciences",
     "architect": "Renzo Piano Building Workshop",
-    "image": "/projects/academy-museum-of-motion-pictures/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/academy-museum-of-motion-pictures/1.jpg",
     "gallery": [
       {
-        "src": "/projects/academy-museum-of-motion-pictures/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/academy-museum-of-motion-pictures/1.jpg",
         "alt": "Academy Museum of Motion Pictures view 1",
         "label": "Academy Museum of Motion Pictures — 01"
       },
       {
-        "src": "/projects/academy-museum-of-motion-pictures/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/academy-museum-of-motion-pictures/2.jpg",
         "alt": "Academy Museum of Motion Pictures view 2",
         "label": "Academy Museum of Motion Pictures — 02"
       },
       {
-        "src": "/projects/academy-museum-of-motion-pictures/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/academy-museum-of-motion-pictures/3.jpg",
         "alt": "Academy Museum of Motion Pictures view 3",
         "label": "Academy Museum of Motion Pictures — 03"
       },
       {
-        "src": "/projects/academy-museum-of-motion-pictures/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/academy-museum-of-motion-pictures/4.jpg",
         "alt": "Academy Museum of Motion Pictures view 4",
         "label": "Academy Museum of Motion Pictures — 04"
       },
       {
-        "src": "/projects/academy-museum-of-motion-pictures/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/academy-museum-of-motion-pictures/5.jpg",
         "alt": "Academy Museum of Motion Pictures view 5",
         "label": "Academy Museum of Motion Pictures — 05"
       }
@@ -443,30 +443,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "location": "Los Angeles, CA",
     "owner": "The Petersen Automotive Museum",
     "architect": "Kohn Pedersen Fox Associates",
-    "image": "/projects/petersen-museum/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/petersen-museum/1.jpg",
     "gallery": [
       {
-        "src": "/projects/petersen-museum/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/petersen-museum/1.jpg",
         "alt": "The Petersen Automotive Museum view 1",
         "label": "The Petersen Automotive Museum — 01"
       },
       {
-        "src": "/projects/petersen-museum/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/petersen-museum/2.jpg",
         "alt": "The Petersen Automotive Museum view 2",
         "label": "The Petersen Automotive Museum — 02"
       },
       {
-        "src": "/projects/petersen-museum/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/petersen-museum/3.jpg",
         "alt": "The Petersen Automotive Museum view 3",
         "label": "The Petersen Automotive Museum — 03"
       },
       {
-        "src": "/projects/petersen-museum/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/petersen-museum/4.jpg",
         "alt": "The Petersen Automotive Museum view 4",
         "label": "The Petersen Automotive Museum — 04"
       },
       {
-        "src": "/projects/petersen-museum/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/petersen-museum/5.jpg",
         "alt": "The Petersen Automotive Museum view 5",
         "label": "The Petersen Automotive Museum — 05"
       }
@@ -511,30 +511,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "Wilshire Boulevard Temple",
     "architect": "OMA",
     "size": "60,000 SF",
-    "image": "/projects/wilshire/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/wilshire/1.jpg",
     "gallery": [
       {
-        "src": "/projects/wilshire/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/wilshire/1.jpg",
         "alt": "Audrey Irmas Pavilion at Wilshire Boulevard Temple view 1",
         "label": "Audrey Irmas Pavilion at Wilshire Boulevard Temple — 01"
       },
       {
-        "src": "/projects/wilshire/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/wilshire/2.jpg",
         "alt": "Audrey Irmas Pavilion at Wilshire Boulevard Temple view 2",
         "label": "Audrey Irmas Pavilion at Wilshire Boulevard Temple — 02"
       },
       {
-        "src": "/projects/wilshire/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/wilshire/3.jpg",
         "alt": "Audrey Irmas Pavilion at Wilshire Boulevard Temple view 3",
         "label": "Audrey Irmas Pavilion at Wilshire Boulevard Temple — 03"
       },
       {
-        "src": "/projects/wilshire/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/wilshire/4.jpg",
         "alt": "Audrey Irmas Pavilion at Wilshire Boulevard Temple view 4",
         "label": "Audrey Irmas Pavilion at Wilshire Boulevard Temple — 04"
       },
       {
-        "src": "/projects/wilshire/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/wilshire/5.jpg",
         "alt": "Audrey Irmas Pavilion at Wilshire Boulevard Temple view 5",
         "label": "Audrey Irmas Pavilion at Wilshire Boulevard Temple — 05"
       }
@@ -577,30 +577,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "Pac-12 Enterprises",
     "architect": "HLW International",
     "size": "74,000 SF",
-    "image": "/projects/pac-12-network-studio/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/pac-12-network-studio/1.jpg",
     "gallery": [
       {
-        "src": "/projects/pac-12-network-studio/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/pac-12-network-studio/1.jpg",
         "alt": "Pac-12 Network Studio view 1",
         "label": "Pac-12 Network Studio — 01"
       },
       {
-        "src": "/projects/pac-12-network-studio/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/pac-12-network-studio/2.jpg",
         "alt": "Pac-12 Network Studio view 2",
         "label": "Pac-12 Network Studio — 02"
       },
       {
-        "src": "/projects/pac-12-network-studio/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/pac-12-network-studio/3.jpg",
         "alt": "Pac-12 Network Studio view 3",
         "label": "Pac-12 Network Studio — 03"
       },
       {
-        "src": "/projects/pac-12-network-studio/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/pac-12-network-studio/4.jpg",
         "alt": "Pac-12 Network Studio view 4",
         "label": "Pac-12 Network Studio — 04"
       },
       {
-        "src": "/projects/pac-12-network-studio/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/pac-12-network-studio/5.jpg",
         "alt": "Pac-12 Network Studio view 5",
         "label": "Pac-12 Network Studio — 05"
       }
@@ -635,25 +635,25 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "NFL Enterprises",
     "architect": "HLW Architects",
     "size": "11,000 SF",
-    "image": "/projects/nfl-studio-network/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/nfl-studio-network/1.jpg",
     "gallery": [
       {
-        "src": "/projects/nfl-studio-network/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/nfl-studio-network/1.jpg",
         "alt": "NFL Network Studio view 1",
         "label": "NFL Network Studio — 01"
       },
       {
-        "src": "/projects/nfl-studio-network/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/nfl-studio-network/2.jpg",
         "alt": "NFL Network Studio view 2",
         "label": "NFL Network Studio — 02"
       },
       {
-        "src": "/projects/nfl-studio-network/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/nfl-studio-network/3.jpg",
         "alt": "NFL Network Studio view 3",
         "label": "NFL Network Studio — 03"
       },
       {
-        "src": "/projects/nfl-studio-network/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/nfl-studio-network/4.jpg",
         "alt": "NFL Network Studio view 4",
         "label": "NFL Network Studio — 04"
       }
@@ -683,30 +683,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "Wood Partners",
     "architect": "The Preston Partnership and Gensler, Peer Review LARGE Architecture",
     "size": "588,531 SF",
-    "image": "/projects/8th-hope/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/8th-hope/1.jpg",
     "gallery": [
       {
-        "src": "/projects/8th-hope/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/8th-hope/1.jpg",
         "alt": "8th & Hope view 1",
         "label": "8th & Hope — 01"
       },
       {
-        "src": "/projects/8th-hope/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/8th-hope/2.jpg",
         "alt": "8th & Hope view 2",
         "label": "8th & Hope — 02"
       },
       {
-        "src": "/projects/8th-hope/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/8th-hope/3.jpg",
         "alt": "8th & Hope view 3",
         "label": "8th & Hope — 03"
       },
       {
-        "src": "/projects/8th-hope/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/8th-hope/4.jpg",
         "alt": "8th & Hope view 4",
         "label": "8th & Hope — 04"
       },
       {
-        "src": "/projects/8th-hope/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/8th-hope/5.jpg",
         "alt": "8th & Hope view 5",
         "label": "8th & Hope — 05"
       }
@@ -754,30 +754,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "NBCUniversal, Inc.",
     "architect": "Bastien & Associates",
     "size": "61,766 SF",
-    "image": "/projects/nbcu-area-51-sound-stages-production-support-building/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/nbcu-area-51-sound-stages-production-support-building/1.jpg",
     "gallery": [
       {
-        "src": "/projects/nbcu-area-51-sound-stages-production-support-building/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/nbcu-area-51-sound-stages-production-support-building/1.jpg",
         "alt": "NBCU Area 51 Sound Stages and Production Support Building view 1",
         "label": "NBCU Area 51 Sound Stages and Production Support Building — 01"
       },
       {
-        "src": "/projects/nbcu-area-51-sound-stages-production-support-building/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/nbcu-area-51-sound-stages-production-support-building/2.jpg",
         "alt": "NBCU Area 51 Sound Stages and Production Support Building view 2",
         "label": "NBCU Area 51 Sound Stages and Production Support Building — 02"
       },
       {
-        "src": "/projects/nbcu-area-51-sound-stages-production-support-building/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/nbcu-area-51-sound-stages-production-support-building/3.jpg",
         "alt": "NBCU Area 51 Sound Stages and Production Support Building view 3",
         "label": "NBCU Area 51 Sound Stages and Production Support Building — 03"
       },
       {
-        "src": "/projects/nbcu-area-51-sound-stages-production-support-building/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/nbcu-area-51-sound-stages-production-support-building/4.jpg",
         "alt": "NBCU Area 51 Sound Stages and Production Support Building view 4",
         "label": "NBCU Area 51 Sound Stages and Production Support Building — 04"
       },
       {
-        "src": "/projects/nbcu-area-51-sound-stages-production-support-building/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/nbcu-area-51-sound-stages-production-support-building/5.jpg",
         "alt": "NBCU Area 51 Sound Stages and Production Support Building view 5",
         "label": "NBCU Area 51 Sound Stages and Production Support Building — 05"
       }
@@ -817,30 +817,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "Four Seasons Hotel & Spa",
     "architect": "Wimberly, Allison, Tong & Goo with EDG Interior Architecture & Design",
     "size": "1,075 SF",
-    "image": "/projects/stir-four-seasons/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/stir-four-seasons/1.jpg",
     "gallery": [
       {
-        "src": "/projects/stir-four-seasons/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/stir-four-seasons/1.jpg",
         "alt": "“Stir” Cafe at the Four Seasons Hotel view 1",
         "label": "“Stir” Cafe at the Four Seasons Hotel — 01"
       },
       {
-        "src": "/projects/stir-four-seasons/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/stir-four-seasons/2.jpg",
         "alt": "“Stir” Cafe at the Four Seasons Hotel view 2",
         "label": "“Stir” Cafe at the Four Seasons Hotel — 02"
       },
       {
-        "src": "/projects/stir-four-seasons/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/stir-four-seasons/3.jpg",
         "alt": "“Stir” Cafe at the Four Seasons Hotel view 3",
         "label": "“Stir” Cafe at the Four Seasons Hotel — 03"
       },
       {
-        "src": "/projects/stir-four-seasons/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/stir-four-seasons/4.jpg",
         "alt": "“Stir” Cafe at the Four Seasons Hotel view 4",
         "label": "“Stir” Cafe at the Four Seasons Hotel — 04"
       },
       {
-        "src": "/projects/stir-four-seasons/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/stir-four-seasons/5.jpg",
         "alt": "“Stir” Cafe at the Four Seasons Hotel view 5",
         "label": "“Stir” Cafe at the Four Seasons Hotel — 05"
       }
@@ -880,30 +880,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "architect": "R&A Architecture",
     "size": "171,915 SF",
     "leedRating": "Silver",
-    "image": "/projects/doheny-condos/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/doheny-condos/1.jpg",
     "gallery": [
       {
-        "src": "/projects/doheny-condos/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/doheny-condos/1.jpg",
         "alt": "The Harland view 1",
         "label": "The Harland — 01"
       },
       {
-        "src": "/projects/doheny-condos/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/doheny-condos/2.jpg",
         "alt": "The Harland view 2",
         "label": "The Harland — 02"
       },
       {
-        "src": "/projects/doheny-condos/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/doheny-condos/3.jpg",
         "alt": "The Harland view 3",
         "label": "The Harland — 03"
       },
       {
-        "src": "/projects/doheny-condos/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/doheny-condos/4.jpg",
         "alt": "The Harland view 4",
         "label": "The Harland — 04"
       },
       {
-        "src": "/projects/doheny-condos/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/doheny-condos/5.jpg",
         "alt": "The Harland view 5",
         "label": "The Harland — 05"
       }
@@ -950,30 +950,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "Castle & Cook Commercial",
     "architect": "Wimberly Allison Tong & Goo",
     "size": "770,000 SF",
-    "image": "/projects/four-seasons-hotel-westlake-village/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/four-seasons-hotel-westlake-village/1.jpg",
     "gallery": [
       {
-        "src": "/projects/four-seasons-hotel-westlake-village/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/four-seasons-hotel-westlake-village/1.jpg",
         "alt": "Four Seasons Hotel Westlake Village view 1",
         "label": "Four Seasons Hotel Westlake Village — 01"
       },
       {
-        "src": "/projects/four-seasons-hotel-westlake-village/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/four-seasons-hotel-westlake-village/2.jpg",
         "alt": "Four Seasons Hotel Westlake Village view 2",
         "label": "Four Seasons Hotel Westlake Village — 02"
       },
       {
-        "src": "/projects/four-seasons-hotel-westlake-village/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/four-seasons-hotel-westlake-village/3.jpg",
         "alt": "Four Seasons Hotel Westlake Village view 3",
         "label": "Four Seasons Hotel Westlake Village — 03"
       },
       {
-        "src": "/projects/four-seasons-hotel-westlake-village/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/four-seasons-hotel-westlake-village/4.jpg",
         "alt": "Four Seasons Hotel Westlake Village view 4",
         "label": "Four Seasons Hotel Westlake Village — 04"
       },
       {
-        "src": "/projects/four-seasons-hotel-westlake-village/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/four-seasons-hotel-westlake-village/5.jpg",
         "alt": "Four Seasons Hotel Westlake Village view 5",
         "label": "Four Seasons Hotel Westlake Village — 05"
       }
@@ -1018,15 +1018,15 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "Douglas Emmett",
     "architect": "Gensler",
     "size": "415,000 sf",
-    "image": "/projects/the-landmark-ii/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/the-landmark-ii/1.jpg",
     "gallery": [
       {
-        "src": "/projects/the-landmark-ii/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/the-landmark-ii/1.jpg",
         "alt": "The Landmark Los Angeles view 1",
         "label": "The Landmark Los Angeles — 01"
       },
       {
-        "src": "/projects/the-landmark-ii/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/the-landmark-ii/5.jpg",
         "alt": "The Landmark Los Angeles view 5",
         "label": "The Landmark Los Angeles — 05"
       }
@@ -1069,30 +1069,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "35 State Street Hotel Partners, LLC",
     "architect": "Design ARC Architects",
     "size": "247,953 SF",
-    "image": "/projects/entrada-de-santa-barbara/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/entrada-de-santa-barbara/1.jpg",
     "gallery": [
       {
-        "src": "/projects/entrada-de-santa-barbara/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/entrada-de-santa-barbara/1.jpg",
         "alt": "Hotel Californian – Entrada de Santa Barbara view 1",
         "label": "Hotel Californian – Entrada de Santa Barbara — 01"
       },
       {
-        "src": "/projects/entrada-de-santa-barbara/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/entrada-de-santa-barbara/2.jpg",
         "alt": "Hotel Californian – Entrada de Santa Barbara view 2",
         "label": "Hotel Californian – Entrada de Santa Barbara — 02"
       },
       {
-        "src": "/projects/entrada-de-santa-barbara/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/entrada-de-santa-barbara/3.jpg",
         "alt": "Hotel Californian – Entrada de Santa Barbara view 3",
         "label": "Hotel Californian – Entrada de Santa Barbara — 03"
       },
       {
-        "src": "/projects/entrada-de-santa-barbara/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/entrada-de-santa-barbara/4.jpg",
         "alt": "Hotel Californian – Entrada de Santa Barbara view 4",
         "label": "Hotel Californian – Entrada de Santa Barbara — 04"
       },
       {
-        "src": "/projects/entrada-de-santa-barbara/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/entrada-de-santa-barbara/5.jpg",
         "alt": "Hotel Californian – Entrada de Santa Barbara view 5",
         "label": "Hotel Californian – Entrada de Santa Barbara — 05"
       }
@@ -1140,25 +1140,25 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "architect": "Steinberg Hart",
     "size": "401,748 sf",
     "leedRating": "Silver",
-    "image": "/projects/udr-wilshire-crescent-heights/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/udr-wilshire-crescent-heights/1.jpg",
     "gallery": [
       {
-        "src": "/projects/udr-wilshire-crescent-heights/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/udr-wilshire-crescent-heights/1.jpg",
         "alt": "UDR Vision on Wilshire view 1",
         "label": "UDR Vision on Wilshire — 01"
       },
       {
-        "src": "/projects/udr-wilshire-crescent-heights/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/udr-wilshire-crescent-heights/2.jpg",
         "alt": "UDR Vision on Wilshire view 2",
         "label": "UDR Vision on Wilshire — 02"
       },
       {
-        "src": "/projects/udr-wilshire-crescent-heights/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/udr-wilshire-crescent-heights/3.jpg",
         "alt": "UDR Vision on Wilshire view 3",
         "label": "UDR Vision on Wilshire — 03"
       },
       {
-        "src": "/projects/udr-wilshire-crescent-heights/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/udr-wilshire-crescent-heights/4.jpg",
         "alt": "UDR Vision on Wilshire view 4",
         "label": "UDR Vision on Wilshire — 04"
       }
@@ -1205,20 +1205,20 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "location": "Beverly Hills, CA",
     "owner": "Wolfgang Puck",
     "architect": "Richard Meier & Partners",
-    "image": "/projects/cut-bwh/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/cut-bwh/1.jpg",
     "gallery": [
       {
-        "src": "/projects/cut-bwh/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/cut-bwh/1.jpg",
         "alt": "CUT at the Beverly Wilshire Hotel view 1",
         "label": "CUT at the Beverly Wilshire Hotel — 01"
       },
       {
-        "src": "/projects/cut-bwh/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/cut-bwh/3.jpg",
         "alt": "CUT at the Beverly Wilshire Hotel view 3",
         "label": "CUT at the Beverly Wilshire Hotel — 03"
       },
       {
-        "src": "/projects/cut-bwh/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/cut-bwh/4.jpg",
         "alt": "CUT at the Beverly Wilshire Hotel view 4",
         "label": "CUT at the Beverly Wilshire Hotel — 04"
       }
@@ -1245,20 +1245,20 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "architect": "Pfieffer",
     "size": "41,273 SF",
     "leedRating": "Silver",
-    "image": "/projects/westmont-college-institute-global-learning-leadership/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/westmont-college-institute-global-learning-leadership/1.jpg",
     "gallery": [
       {
-        "src": "/projects/westmont-college-institute-global-learning-leadership/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/westmont-college-institute-global-learning-leadership/1.jpg",
         "alt": "Westmont College Institute for Global Learning and Leadership view 1",
         "label": "Westmont College Institute for Global Learning and Leadership — 01"
       },
       {
-        "src": "/projects/westmont-college-institute-global-learning-leadership/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/westmont-college-institute-global-learning-leadership/3.jpg",
         "alt": "Westmont College Institute for Global Learning and Leadership view 3",
         "label": "Westmont College Institute for Global Learning and Leadership — 03"
       },
       {
-        "src": "/projects/westmont-college-institute-global-learning-leadership/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/westmont-college-institute-global-learning-leadership/4.jpg",
         "alt": "Westmont College Institute for Global Learning and Leadership view 4",
         "label": "Westmont College Institute for Global Learning and Leadership — 04"
       }
@@ -1305,30 +1305,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "The Archer School for Girls",
     "architect": "Parallax Associates",
     "size": "33,000 SF",
-    "image": "/projects/archer/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/archer/1.jpg",
     "gallery": [
       {
-        "src": "/projects/archer/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/archer/1.jpg",
         "alt": "The Archer School for Girls view 1",
         "label": "The Archer School for Girls — 01"
       },
       {
-        "src": "/projects/archer/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/archer/2.jpg",
         "alt": "The Archer School for Girls view 2",
         "label": "The Archer School for Girls — 02"
       },
       {
-        "src": "/projects/archer/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/archer/3.jpg",
         "alt": "The Archer School for Girls view 3",
         "label": "The Archer School for Girls — 03"
       },
       {
-        "src": "/projects/archer/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/archer/4.jpg",
         "alt": "The Archer School for Girls view 4",
         "label": "The Archer School for Girls — 04"
       },
       {
-        "src": "/projects/archer/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/archer/5.jpg",
         "alt": "The Archer School for Girls view 5",
         "label": "The Archer School for Girls — 05"
       }
@@ -1374,25 +1374,25 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "architect": "ZGF",
     "size": "95,000 SF",
     "leedRating": "Platinum",
-    "image": "/projects/caltech-bechtel-residence/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/caltech-bechtel-residence/1.jpg",
     "gallery": [
       {
-        "src": "/projects/caltech-bechtel-residence/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/caltech-bechtel-residence/1.jpg",
         "alt": "Caltech Bechtel Residence view 1",
         "label": "Caltech Bechtel Residence — 01"
       },
       {
-        "src": "/projects/caltech-bechtel-residence/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/caltech-bechtel-residence/2.jpg",
         "alt": "Caltech Bechtel Residence view 2",
         "label": "Caltech Bechtel Residence — 02"
       },
       {
-        "src": "/projects/caltech-bechtel-residence/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/caltech-bechtel-residence/3.jpg",
         "alt": "Caltech Bechtel Residence view 3",
         "label": "Caltech Bechtel Residence — 03"
       },
       {
-        "src": "/projects/caltech-bechtel-residence/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/caltech-bechtel-residence/5.jpg",
         "alt": "Caltech Bechtel Residence view 5",
         "label": "Caltech Bechtel Residence — 05"
       }
@@ -1443,30 +1443,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "Harvard-Westlake Middle School",
     "architect": "Jeffrey M. Kalban & Associates",
     "size": "165,000 SF",
-    "image": "/projects/harvard-westlake-middle-school/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/harvard-westlake-middle-school/1.jpg",
     "gallery": [
       {
-        "src": "/projects/harvard-westlake-middle-school/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/harvard-westlake-middle-school/1.jpg",
         "alt": "Harvard-Westlake Middle School view 1",
         "label": "Harvard-Westlake Middle School — 01"
       },
       {
-        "src": "/projects/harvard-westlake-middle-school/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/harvard-westlake-middle-school/2.jpg",
         "alt": "Harvard-Westlake Middle School view 2",
         "label": "Harvard-Westlake Middle School — 02"
       },
       {
-        "src": "/projects/harvard-westlake-middle-school/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/harvard-westlake-middle-school/3.jpg",
         "alt": "Harvard-Westlake Middle School view 3",
         "label": "Harvard-Westlake Middle School — 03"
       },
       {
-        "src": "/projects/harvard-westlake-middle-school/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/harvard-westlake-middle-school/4.jpg",
         "alt": "Harvard-Westlake Middle School view 4",
         "label": "Harvard-Westlake Middle School — 04"
       },
       {
-        "src": "/projects/harvard-westlake-middle-school/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/harvard-westlake-middle-school/5.jpg",
         "alt": "Harvard-Westlake Middle School view 5",
         "label": "Harvard-Westlake Middle School — 05"
       }
@@ -1506,30 +1506,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "architect": "LPA, Inc.",
     "size": "151,000 SF",
     "leedRating": "Silver",
-    "image": "/projects/marlborough-school-arden-project/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/marlborough-school-arden-project/1.jpg",
     "gallery": [
       {
-        "src": "/projects/marlborough-school-arden-project/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/marlborough-school-arden-project/1.jpg",
         "alt": "Marlborough School Arden Project view 1",
         "label": "Marlborough School Arden Project — 01"
       },
       {
-        "src": "/projects/marlborough-school-arden-project/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/marlborough-school-arden-project/2.jpg",
         "alt": "Marlborough School Arden Project view 2",
         "label": "Marlborough School Arden Project — 02"
       },
       {
-        "src": "/projects/marlborough-school-arden-project/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/marlborough-school-arden-project/3.jpg",
         "alt": "Marlborough School Arden Project view 3",
         "label": "Marlborough School Arden Project — 03"
       },
       {
-        "src": "/projects/marlborough-school-arden-project/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/marlborough-school-arden-project/4.jpg",
         "alt": "Marlborough School Arden Project view 4",
         "label": "Marlborough School Arden Project — 04"
       },
       {
-        "src": "/projects/marlborough-school-arden-project/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/marlborough-school-arden-project/5.jpg",
         "alt": "Marlborough School Arden Project view 5",
         "label": "Marlborough School Arden Project — 05"
       }
@@ -1576,30 +1576,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "University of Southern California",
     "architect": "Pfeiffer",
     "size": "55,000 SF",
-    "image": "/projects/usc-glorya-kaufman-international-dance-center/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/usc-glorya-kaufman-international-dance-center/1.jpg",
     "gallery": [
       {
-        "src": "/projects/usc-glorya-kaufman-international-dance-center/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/usc-glorya-kaufman-international-dance-center/1.jpg",
         "alt": "USC Glorya Kaufman International Dance Center view 1",
         "label": "USC Glorya Kaufman International Dance Center — 01"
       },
       {
-        "src": "/projects/usc-glorya-kaufman-international-dance-center/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/usc-glorya-kaufman-international-dance-center/2.jpg",
         "alt": "USC Glorya Kaufman International Dance Center view 2",
         "label": "USC Glorya Kaufman International Dance Center — 02"
       },
       {
-        "src": "/projects/usc-glorya-kaufman-international-dance-center/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/usc-glorya-kaufman-international-dance-center/3.jpg",
         "alt": "USC Glorya Kaufman International Dance Center view 3",
         "label": "USC Glorya Kaufman International Dance Center — 03"
       },
       {
-        "src": "/projects/usc-glorya-kaufman-international-dance-center/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/usc-glorya-kaufman-international-dance-center/4.jpg",
         "alt": "USC Glorya Kaufman International Dance Center view 4",
         "label": "USC Glorya Kaufman International Dance Center — 04"
       },
       {
-        "src": "/projects/usc-glorya-kaufman-international-dance-center/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/usc-glorya-kaufman-international-dance-center/5.jpg",
         "alt": "USC Glorya Kaufman International Dance Center view 5",
         "label": "USC Glorya Kaufman International Dance Center — 05"
       }
@@ -1644,30 +1644,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "Colburn School of Performing Arts",
     "architect": "Pfeiffer",
     "size": "326,000 SF",
-    "image": "/projects/the-colburn-school/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/the-colburn-school/1.jpg",
     "gallery": [
       {
-        "src": "/projects/the-colburn-school/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/the-colburn-school/1.jpg",
         "alt": "The Colburn School view 1",
         "label": "The Colburn School — 01"
       },
       {
-        "src": "/projects/the-colburn-school/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/the-colburn-school/2.jpg",
         "alt": "The Colburn School view 2",
         "label": "The Colburn School — 02"
       },
       {
-        "src": "/projects/the-colburn-school/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/the-colburn-school/3.jpg",
         "alt": "The Colburn School view 3",
         "label": "The Colburn School — 03"
       },
       {
-        "src": "/projects/the-colburn-school/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/the-colburn-school/4.jpg",
         "alt": "The Colburn School view 4",
         "label": "The Colburn School — 04"
       },
       {
-        "src": "/projects/the-colburn-school/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/the-colburn-school/5.jpg",
         "alt": "The Colburn School view 5",
         "label": "The Colburn School — 05"
       }
@@ -1707,10 +1707,10 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "Loyola High School",
     "architect": "Killefer Flammang Architects",
     "size": "28,000 SF",
-    "image": "/projects/loyola-high-school-1901-venice-boulevard/5.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/loyola-high-school-1901-venice-boulevard/5.jpg",
     "gallery": [
       {
-        "src": "/projects/loyola-high-school-1901-venice-boulevard/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/loyola-high-school-1901-venice-boulevard/5.jpg",
         "alt": "Loyola High School view 5",
         "label": "Loyola High School — 05"
       }
@@ -1743,30 +1743,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     ],
     "location": "Malibu, CA",
     "architect": "Michael Maltzan Architecture",
-    "image": "/projects/broad-beach/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/broad-beach/1.jpg",
     "gallery": [
       {
-        "src": "/projects/broad-beach/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/broad-beach/1.jpg",
         "alt": "Broad Beach Residence view 1",
         "label": "Broad Beach Residence — 01"
       },
       {
-        "src": "/projects/broad-beach/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/broad-beach/2.jpg",
         "alt": "Broad Beach Residence view 2",
         "label": "Broad Beach Residence — 02"
       },
       {
-        "src": "/projects/broad-beach/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/broad-beach/3.jpg",
         "alt": "Broad Beach Residence view 3",
         "label": "Broad Beach Residence — 03"
       },
       {
-        "src": "/projects/broad-beach/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/broad-beach/4.jpg",
         "alt": "Broad Beach Residence view 4",
         "label": "Broad Beach Residence — 04"
       },
       {
-        "src": "/projects/broad-beach/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/broad-beach/5.jpg",
         "alt": "Broad Beach Residence view 5",
         "label": "Broad Beach Residence — 05"
       }
@@ -1809,30 +1809,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "The Georgetown Company & Arizona State University",
     "architect": "Gensler",
     "size": "135,950 SF",
-    "image": "/projects/herald-examiner-building/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/herald-examiner-building/1.jpg",
     "gallery": [
       {
-        "src": "/projects/herald-examiner-building/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/herald-examiner-building/1.jpg",
         "alt": "Herald Examiner Building Restoration & ASU Build-Out view 1",
         "label": "Herald Examiner Building Restoration & ASU Build-Out — 01"
       },
       {
-        "src": "/projects/herald-examiner-building/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/herald-examiner-building/2.jpg",
         "alt": "Herald Examiner Building Restoration & ASU Build-Out view 2",
         "label": "Herald Examiner Building Restoration & ASU Build-Out — 02"
       },
       {
-        "src": "/projects/herald-examiner-building/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/herald-examiner-building/3.jpg",
         "alt": "Herald Examiner Building Restoration & ASU Build-Out view 3",
         "label": "Herald Examiner Building Restoration & ASU Build-Out — 03"
       },
       {
-        "src": "/projects/herald-examiner-building/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/herald-examiner-building/4.jpg",
         "alt": "Herald Examiner Building Restoration & ASU Build-Out view 4",
         "label": "Herald Examiner Building Restoration & ASU Build-Out — 04"
       },
       {
-        "src": "/projects/herald-examiner-building/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/herald-examiner-building/5.jpg",
         "alt": "Herald Examiner Building Restoration & ASU Build-Out view 5",
         "label": "Herald Examiner Building Restoration & ASU Build-Out — 05"
       }
@@ -1881,30 +1881,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "location": "Beverly Hills, CA",
     "owner": "Beverly Hills Cultural Center Foundation",
     "architect": "Studio Pali Fekete architects (SPF:a)",
-    "image": "/projects/wallis-annenberg-center-for-the-performing-arts/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/wallis-annenberg-center-for-the-performing-arts/1.jpg",
     "gallery": [
       {
-        "src": "/projects/wallis-annenberg-center-for-the-performing-arts/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/wallis-annenberg-center-for-the-performing-arts/1.jpg",
         "alt": "Wallis Annenberg Center for the Performing Arts view 1",
         "label": "Wallis Annenberg Center for the Performing Arts — 01"
       },
       {
-        "src": "/projects/wallis-annenberg-center-for-the-performing-arts/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/wallis-annenberg-center-for-the-performing-arts/2.jpg",
         "alt": "Wallis Annenberg Center for the Performing Arts view 2",
         "label": "Wallis Annenberg Center for the Performing Arts — 02"
       },
       {
-        "src": "/projects/wallis-annenberg-center-for-the-performing-arts/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/wallis-annenberg-center-for-the-performing-arts/3.jpg",
         "alt": "Wallis Annenberg Center for the Performing Arts view 3",
         "label": "Wallis Annenberg Center for the Performing Arts — 03"
       },
       {
-        "src": "/projects/wallis-annenberg-center-for-the-performing-arts/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/wallis-annenberg-center-for-the-performing-arts/4.jpg",
         "alt": "Wallis Annenberg Center for the Performing Arts view 4",
         "label": "Wallis Annenberg Center for the Performing Arts — 04"
       },
       {
-        "src": "/projects/wallis-annenberg-center-for-the-performing-arts/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/wallis-annenberg-center-for-the-performing-arts/5.jpg",
         "alt": "Wallis Annenberg Center for the Performing Arts view 5",
         "label": "Wallis Annenberg Center for the Performing Arts — 05"
       }
@@ -1954,30 +1954,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "Young America's Foundation",
     "architect": "Hochhauser & Blatter Architectural and Planning",
     "size": "22,213 SF",
-    "image": "/projects/reagan-ranch-visitor-center/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/reagan-ranch-visitor-center/1.jpg",
     "gallery": [
       {
-        "src": "/projects/reagan-ranch-visitor-center/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/reagan-ranch-visitor-center/1.jpg",
         "alt": "Reagan Ranch Visitor Center view 1",
         "label": "Reagan Ranch Visitor Center — 01"
       },
       {
-        "src": "/projects/reagan-ranch-visitor-center/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/reagan-ranch-visitor-center/2.jpg",
         "alt": "Reagan Ranch Visitor Center view 2",
         "label": "Reagan Ranch Visitor Center — 02"
       },
       {
-        "src": "/projects/reagan-ranch-visitor-center/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/reagan-ranch-visitor-center/3.jpg",
         "alt": "Reagan Ranch Visitor Center view 3",
         "label": "Reagan Ranch Visitor Center — 03"
       },
       {
-        "src": "/projects/reagan-ranch-visitor-center/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/reagan-ranch-visitor-center/4.jpg",
         "alt": "Reagan Ranch Visitor Center view 4",
         "label": "Reagan Ranch Visitor Center — 04"
       },
       {
-        "src": "/projects/reagan-ranch-visitor-center/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/reagan-ranch-visitor-center/5.jpg",
         "alt": "Reagan Ranch Visitor Center view 5",
         "label": "Reagan Ranch Visitor Center — 05"
       }
@@ -2015,20 +2015,20 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "location": "Montecito, CA",
     "architect": "ShubinDonaldson",
     "size": "19,000 SF",
-    "image": "/projects/montecito-residence/1.png",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/montecito-residence/1.png",
     "gallery": [
       {
-        "src": "/projects/montecito-residence/1.png",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/montecito-residence/1.png",
         "alt": "Hill House view 1",
         "label": "Hill House — 01"
       },
       {
-        "src": "/projects/montecito-residence/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/montecito-residence/3.jpg",
         "alt": "Hill House view 3",
         "label": "Hill House — 03"
       },
       {
-        "src": "/projects/montecito-residence/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/montecito-residence/4.jpg",
         "alt": "Hill House view 4",
         "label": "Hill House — 04"
       }
@@ -2074,30 +2074,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "Hudson Pacific Properties",
     "architect": "Gensler",
     "size": "584,000 SF",
-    "image": "/projects/one-westside-pavilion/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/one-westside-pavilion/1.jpg",
     "gallery": [
       {
-        "src": "/projects/one-westside-pavilion/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/one-westside-pavilion/1.jpg",
         "alt": "One Westside view 1",
         "label": "One Westside — 01"
       },
       {
-        "src": "/projects/one-westside-pavilion/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/one-westside-pavilion/2.jpg",
         "alt": "One Westside view 2",
         "label": "One Westside — 02"
       },
       {
-        "src": "/projects/one-westside-pavilion/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/one-westside-pavilion/3.jpg",
         "alt": "One Westside view 3",
         "label": "One Westside — 03"
       },
       {
-        "src": "/projects/one-westside-pavilion/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/one-westside-pavilion/4.jpg",
         "alt": "One Westside view 4",
         "label": "One Westside — 04"
       },
       {
-        "src": "/projects/one-westside-pavilion/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/one-westside-pavilion/5.jpg",
         "alt": "One Westside view 5",
         "label": "One Westside — 05"
       }
@@ -2140,10 +2140,10 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "Worthe Real Estate Group",
     "architect": "Wolcott Architecture",
     "size": "215,000 SF",
-    "image": "/projects/15000-aviation-boulevard/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/15000-aviation-boulevard/1.jpg",
     "gallery": [
       {
-        "src": "/projects/15000-aviation-boulevard/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/15000-aviation-boulevard/1.jpg",
         "alt": "15000 Aviation Boulevard view 1",
         "label": "15000 Aviation Boulevard — 01"
       }
@@ -2181,15 +2181,15 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "location": "Las Vegas, NV",
     "owner": "Mont Blanc of North America",
     "architect": "Barteluce Architects, P.C.",
-    "image": "/projects/mont-blanc-ceasars-forum-shops/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/mont-blanc-ceasars-forum-shops/1.jpg",
     "gallery": [
       {
-        "src": "/projects/mont-blanc-ceasars-forum-shops/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/mont-blanc-ceasars-forum-shops/1.jpg",
         "alt": "Mont Blanc in The Forum Shops at Caesars Palace view 1",
         "label": "Mont Blanc in The Forum Shops at Caesars Palace — 01"
       },
       {
-        "src": "/projects/mont-blanc-ceasars-forum-shops/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/mont-blanc-ceasars-forum-shops/2.jpg",
         "alt": "Mont Blanc in The Forum Shops at Caesars Palace view 2",
         "label": "Mont Blanc in The Forum Shops at Caesars Palace — 02"
       }
@@ -2224,30 +2224,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "City of Beverly Hills",
     "architect": "City of Beverly Hills",
     "size": "1,900 sf",
-    "image": "/projects/greystone-mansion-theater/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/greystone-mansion-theater/1.jpg",
     "gallery": [
       {
-        "src": "/projects/greystone-mansion-theater/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/greystone-mansion-theater/1.jpg",
         "alt": "Greystone Mansion Theater view 1",
         "label": "Greystone Mansion Theater — 01"
       },
       {
-        "src": "/projects/greystone-mansion-theater/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/greystone-mansion-theater/2.jpg",
         "alt": "Greystone Mansion Theater view 2",
         "label": "Greystone Mansion Theater — 02"
       },
       {
-        "src": "/projects/greystone-mansion-theater/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/greystone-mansion-theater/3.jpg",
         "alt": "Greystone Mansion Theater view 3",
         "label": "Greystone Mansion Theater — 03"
       },
       {
-        "src": "/projects/greystone-mansion-theater/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/greystone-mansion-theater/4.jpg",
         "alt": "Greystone Mansion Theater view 4",
         "label": "Greystone Mansion Theater — 04"
       },
       {
-        "src": "/projects/greystone-mansion-theater/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/greystone-mansion-theater/5.jpg",
         "alt": "Greystone Mansion Theater view 5",
         "label": "Greystone Mansion Theater — 05"
       }
@@ -2292,30 +2292,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "architect": "Pfeiffer Partners",
     "size": "36,418 SF",
     "leedRating": "Platinum",
-    "image": "/projects/usc-dramatic-arts/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/usc-dramatic-arts/1.jpg",
     "gallery": [
       {
-        "src": "/projects/usc-dramatic-arts/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/usc-dramatic-arts/1.jpg",
         "alt": "USC Dick Wolf Drama Center view 1",
         "label": "USC Dick Wolf Drama Center — 01"
       },
       {
-        "src": "/projects/usc-dramatic-arts/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/usc-dramatic-arts/2.jpg",
         "alt": "USC Dick Wolf Drama Center view 2",
         "label": "USC Dick Wolf Drama Center — 02"
       },
       {
-        "src": "/projects/usc-dramatic-arts/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/usc-dramatic-arts/3.jpg",
         "alt": "USC Dick Wolf Drama Center view 3",
         "label": "USC Dick Wolf Drama Center — 03"
       },
       {
-        "src": "/projects/usc-dramatic-arts/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/usc-dramatic-arts/4.jpg",
         "alt": "USC Dick Wolf Drama Center view 4",
         "label": "USC Dick Wolf Drama Center — 04"
       },
       {
-        "src": "/projects/usc-dramatic-arts/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/usc-dramatic-arts/5.jpg",
         "alt": "USC Dick Wolf Drama Center view 5",
         "label": "USC Dick Wolf Drama Center — 05"
       }
@@ -2367,20 +2367,20 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "Lladró Galleries",
     "architect": "Gruen Associates",
     "size": "3,000 SF",
-    "image": "/projects/lladro-galleries-inc/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/lladro-galleries-inc/1.jpg",
     "gallery": [
       {
-        "src": "/projects/lladro-galleries-inc/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/lladro-galleries-inc/1.jpg",
         "alt": "Lladró Galleries view 1",
         "label": "Lladró Galleries — 01"
       },
       {
-        "src": "/projects/lladro-galleries-inc/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/lladro-galleries-inc/2.jpg",
         "alt": "Lladró Galleries view 2",
         "label": "Lladró Galleries — 02"
       },
       {
-        "src": "/projects/lladro-galleries-inc/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/lladro-galleries-inc/3.jpg",
         "alt": "Lladró Galleries view 3",
         "label": "Lladró Galleries — 03"
       }
@@ -2409,15 +2409,15 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "location": "Las Vegas, NV",
     "owner": "MGM",
     "architect": "MATT Construction Partner",
-    "image": "/projects/mgm-grand/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/mgm-grand/1.jpg",
     "gallery": [
       {
-        "src": "/projects/mgm-grand/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/mgm-grand/1.jpg",
         "alt": "MGM Grand view 1",
         "label": "MGM Grand — 01"
       },
       {
-        "src": "/projects/mgm-grand/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/mgm-grand/2.jpg",
         "alt": "MGM Grand view 2",
         "label": "MGM Grand — 02"
       }
@@ -2444,30 +2444,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "architect": "ZGF Architects",
     "size": "450,000+ SF (interior)",
     "leedRating": "Gold",
-    "image": "/projects/google-spruce-goose/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/google-spruce-goose/1.jpg",
     "gallery": [
       {
-        "src": "/projects/google-spruce-goose/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/google-spruce-goose/1.jpg",
         "alt": "Google Spruce Goose view 1",
         "label": "Google Spruce Goose — 01"
       },
       {
-        "src": "/projects/google-spruce-goose/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/google-spruce-goose/2.jpg",
         "alt": "Google Spruce Goose view 2",
         "label": "Google Spruce Goose — 02"
       },
       {
-        "src": "/projects/google-spruce-goose/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/google-spruce-goose/3.jpg",
         "alt": "Google Spruce Goose view 3",
         "label": "Google Spruce Goose — 03"
       },
       {
-        "src": "/projects/google-spruce-goose/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/google-spruce-goose/4.jpg",
         "alt": "Google Spruce Goose view 4",
         "label": "Google Spruce Goose — 04"
       },
       {
-        "src": "/projects/google-spruce-goose/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/google-spruce-goose/5.jpg",
         "alt": "Google Spruce Goose view 5",
         "label": "Google Spruce Goose — 05"
       }
@@ -2526,25 +2526,25 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "location": "Las Vegas, NV",
     "owner": "Gucci America",
     "architect": "TPG Architecture",
-    "image": "/projects/gucci-at-the-bellagio/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/gucci-at-the-bellagio/1.jpg",
     "gallery": [
       {
-        "src": "/projects/gucci-at-the-bellagio/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/gucci-at-the-bellagio/1.jpg",
         "alt": "Gucci at the Bellagio view 1",
         "label": "Gucci at the Bellagio — 01"
       },
       {
-        "src": "/projects/gucci-at-the-bellagio/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/gucci-at-the-bellagio/2.jpg",
         "alt": "Gucci at the Bellagio view 2",
         "label": "Gucci at the Bellagio — 02"
       },
       {
-        "src": "/projects/gucci-at-the-bellagio/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/gucci-at-the-bellagio/3.jpg",
         "alt": "Gucci at the Bellagio view 3",
         "label": "Gucci at the Bellagio — 03"
       },
       {
-        "src": "/projects/gucci-at-the-bellagio/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/gucci-at-the-bellagio/4.jpg",
         "alt": "Gucci at the Bellagio view 4",
         "label": "Gucci at the Bellagio — 04"
       }
@@ -2568,30 +2568,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     ],
     "location": "Manhattan Beach, CA",
     "architect": "Joan Behnke & Associates",
-    "image": "/projects/the-strand/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/the-strand/1.jpg",
     "gallery": [
       {
-        "src": "/projects/the-strand/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/the-strand/1.jpg",
         "alt": "The Strand Residence view 1",
         "label": "The Strand Residence — 01"
       },
       {
-        "src": "/projects/the-strand/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/the-strand/2.jpg",
         "alt": "The Strand Residence view 2",
         "label": "The Strand Residence — 02"
       },
       {
-        "src": "/projects/the-strand/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/the-strand/3.jpg",
         "alt": "The Strand Residence view 3",
         "label": "The Strand Residence — 03"
       },
       {
-        "src": "/projects/the-strand/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/the-strand/4.jpg",
         "alt": "The Strand Residence view 4",
         "label": "The Strand Residence — 04"
       },
       {
-        "src": "/projects/the-strand/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/the-strand/5.jpg",
         "alt": "The Strand Residence view 5",
         "label": "The Strand Residence — 05"
       }
@@ -2622,30 +2622,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "California Institute of Technology",
     "architect": "CO Architects",
     "size": "8,500 SF",
-    "image": "/projects/caltech-oka-hong-lab-renovation/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/caltech-oka-hong-lab-renovation/1.jpg",
     "gallery": [
       {
-        "src": "/projects/caltech-oka-hong-lab-renovation/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/caltech-oka-hong-lab-renovation/1.jpg",
         "alt": "Caltech Oka and Hong Lab Renovation view 1",
         "label": "Caltech Oka and Hong Lab Renovation — 01"
       },
       {
-        "src": "/projects/caltech-oka-hong-lab-renovation/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/caltech-oka-hong-lab-renovation/2.jpg",
         "alt": "Caltech Oka and Hong Lab Renovation view 2",
         "label": "Caltech Oka and Hong Lab Renovation — 02"
       },
       {
-        "src": "/projects/caltech-oka-hong-lab-renovation/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/caltech-oka-hong-lab-renovation/3.jpg",
         "alt": "Caltech Oka and Hong Lab Renovation view 3",
         "label": "Caltech Oka and Hong Lab Renovation — 03"
       },
       {
-        "src": "/projects/caltech-oka-hong-lab-renovation/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/caltech-oka-hong-lab-renovation/4.jpg",
         "alt": "Caltech Oka and Hong Lab Renovation view 4",
         "label": "Caltech Oka and Hong Lab Renovation — 04"
       },
       {
-        "src": "/projects/caltech-oka-hong-lab-renovation/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/caltech-oka-hong-lab-renovation/5.jpg",
         "alt": "Caltech Oka and Hong Lab Renovation view 5",
         "label": "Caltech Oka and Hong Lab Renovation — 05"
       }
@@ -2679,10 +2679,10 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "location": "West Hollywood, CA",
     "architect": "Consolidated Architects",
     "size": "30,000 SF",
-    "image": "/projects/hollywood-hills/5.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/hollywood-hills/5.jpg",
     "gallery": [
       {
-        "src": "/projects/hollywood-hills/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/hollywood-hills/5.jpg",
         "alt": "Hollywood Hills Residence view 5",
         "label": "Hollywood Hills Residence — 05"
       }
@@ -2725,15 +2725,15 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "California Institute of Technology",
     "architect": "CO Architects",
     "size": "2769",
-    "image": "/projects/caltech-karman-laboratories/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/caltech-karman-laboratories/1.jpg",
     "gallery": [
       {
-        "src": "/projects/caltech-karman-laboratories/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/caltech-karman-laboratories/1.jpg",
         "alt": "Caltech Karman Laboratories – Soon-Jo Chung Labs view 1",
         "label": "Caltech Karman Laboratories – Soon-Jo Chung Labs — 01"
       },
       {
-        "src": "/projects/caltech-karman-laboratories/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/caltech-karman-laboratories/2.jpg",
         "alt": "Caltech Karman Laboratories – Soon-Jo Chung Labs view 2",
         "label": "Caltech Karman Laboratories – Soon-Jo Chung Labs — 02"
       }
@@ -2777,30 +2777,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "University of Southern California USC Capital Construction Development",
     "architect": "Smith Group",
     "size": "35,227 SF",
-    "image": "/projects/usc-raulston-memorial-research-building-remodel/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/usc-raulston-memorial-research-building-remodel/1.jpg",
     "gallery": [
       {
-        "src": "/projects/usc-raulston-memorial-research-building-remodel/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/usc-raulston-memorial-research-building-remodel/1.jpg",
         "alt": "USC Stevens Hall, Mark and Mary Stevens Neuroimaging and Informatics Institute view 1",
         "label": "USC Stevens Hall, Mark and Mary Stevens Neuroimaging and Informatics Institute — 01"
       },
       {
-        "src": "/projects/usc-raulston-memorial-research-building-remodel/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/usc-raulston-memorial-research-building-remodel/2.jpg",
         "alt": "USC Stevens Hall, Mark and Mary Stevens Neuroimaging and Informatics Institute view 2",
         "label": "USC Stevens Hall, Mark and Mary Stevens Neuroimaging and Informatics Institute — 02"
       },
       {
-        "src": "/projects/usc-raulston-memorial-research-building-remodel/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/usc-raulston-memorial-research-building-remodel/3.jpg",
         "alt": "USC Stevens Hall, Mark and Mary Stevens Neuroimaging and Informatics Institute view 3",
         "label": "USC Stevens Hall, Mark and Mary Stevens Neuroimaging and Informatics Institute — 03"
       },
       {
-        "src": "/projects/usc-raulston-memorial-research-building-remodel/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/usc-raulston-memorial-research-building-remodel/4.jpg",
         "alt": "USC Stevens Hall, Mark and Mary Stevens Neuroimaging and Informatics Institute view 4",
         "label": "USC Stevens Hall, Mark and Mary Stevens Neuroimaging and Informatics Institute — 04"
       },
       {
-        "src": "/projects/usc-raulston-memorial-research-building-remodel/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/usc-raulston-memorial-research-building-remodel/5.jpg",
         "alt": "USC Stevens Hall, Mark and Mary Stevens Neuroimaging and Informatics Institute view 5",
         "label": "USC Stevens Hall, Mark and Mary Stevens Neuroimaging and Informatics Institute — 05"
       }
@@ -2846,30 +2846,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "California Institute of Technology",
     "architect": "CO Architects",
     "size": "6460 SF",
-    "image": "/projects/space-solar-power-initiative/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/space-solar-power-initiative/1.jpg",
     "gallery": [
       {
-        "src": "/projects/space-solar-power-initiative/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/space-solar-power-initiative/1.jpg",
         "alt": "Caltech Karman Laboratories – Space Solar Power Initiative (SSPI) view 1",
         "label": "Caltech Karman Laboratories – Space Solar Power Initiative (SSPI) — 01"
       },
       {
-        "src": "/projects/space-solar-power-initiative/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/space-solar-power-initiative/2.jpg",
         "alt": "Caltech Karman Laboratories – Space Solar Power Initiative (SSPI) view 2",
         "label": "Caltech Karman Laboratories – Space Solar Power Initiative (SSPI) — 02"
       },
       {
-        "src": "/projects/space-solar-power-initiative/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/space-solar-power-initiative/3.jpg",
         "alt": "Caltech Karman Laboratories – Space Solar Power Initiative (SSPI) view 3",
         "label": "Caltech Karman Laboratories – Space Solar Power Initiative (SSPI) — 03"
       },
       {
-        "src": "/projects/space-solar-power-initiative/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/space-solar-power-initiative/4.jpg",
         "alt": "Caltech Karman Laboratories – Space Solar Power Initiative (SSPI) view 4",
         "label": "Caltech Karman Laboratories – Space Solar Power Initiative (SSPI) — 04"
       },
       {
-        "src": "/projects/space-solar-power-initiative/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/space-solar-power-initiative/5.jpg",
         "alt": "Caltech Karman Laboratories – Space Solar Power Initiative (SSPI) view 5",
         "label": "Caltech Karman Laboratories – Space Solar Power Initiative (SSPI) — 05"
       }
@@ -2913,30 +2913,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "LA Philharmonic Association and LA County, Department of Parks and Recreation",
     "architect": "Hodgetts + Fung",
     "size": "19,800 SF",
-    "image": "/projects/hollywood-bowl-stage-shell/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/hollywood-bowl-stage-shell/1.jpg",
     "gallery": [
       {
-        "src": "/projects/hollywood-bowl-stage-shell/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/hollywood-bowl-stage-shell/1.jpg",
         "alt": "Hollywood Bowl Stage and Shell view 1",
         "label": "Hollywood Bowl Stage and Shell — 01"
       },
       {
-        "src": "/projects/hollywood-bowl-stage-shell/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/hollywood-bowl-stage-shell/2.jpg",
         "alt": "Hollywood Bowl Stage and Shell view 2",
         "label": "Hollywood Bowl Stage and Shell — 02"
       },
       {
-        "src": "/projects/hollywood-bowl-stage-shell/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/hollywood-bowl-stage-shell/3.jpg",
         "alt": "Hollywood Bowl Stage and Shell view 3",
         "label": "Hollywood Bowl Stage and Shell — 03"
       },
       {
-        "src": "/projects/hollywood-bowl-stage-shell/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/hollywood-bowl-stage-shell/4.jpg",
         "alt": "Hollywood Bowl Stage and Shell view 4",
         "label": "Hollywood Bowl Stage and Shell — 04"
       },
       {
-        "src": "/projects/hollywood-bowl-stage-shell/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/hollywood-bowl-stage-shell/5.jpg",
         "alt": "Hollywood Bowl Stage and Shell view 5",
         "label": "Hollywood Bowl Stage and Shell — 05"
       }
@@ -2986,25 +2986,25 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "Center Theatre Group",
     "architect": "Steven Ehrlich Architects",
     "size": "21,600 SF",
-    "image": "/projects/kirk-douglas-theatre/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/kirk-douglas-theatre/1.jpg",
     "gallery": [
       {
-        "src": "/projects/kirk-douglas-theatre/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/kirk-douglas-theatre/1.jpg",
         "alt": "Kirk Douglas Theatre view 1",
         "label": "Kirk Douglas Theatre — 01"
       },
       {
-        "src": "/projects/kirk-douglas-theatre/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/kirk-douglas-theatre/2.jpg",
         "alt": "Kirk Douglas Theatre view 2",
         "label": "Kirk Douglas Theatre — 02"
       },
       {
-        "src": "/projects/kirk-douglas-theatre/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/kirk-douglas-theatre/3.jpg",
         "alt": "Kirk Douglas Theatre view 3",
         "label": "Kirk Douglas Theatre — 03"
       },
       {
-        "src": "/projects/kirk-douglas-theatre/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/kirk-douglas-theatre/4.jpg",
         "alt": "Kirk Douglas Theatre view 4",
         "label": "Kirk Douglas Theatre — 04"
       }
@@ -3044,30 +3044,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "architect": "ZGF Architects LLP",
     "size": "21,200 SF, 6 acres site work",
     "leedRating": "Platinum",
-    "image": "/projects/conrad-n-hilton-foundation/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/conrad-n-hilton-foundation/1.jpg",
     "gallery": [
       {
-        "src": "/projects/conrad-n-hilton-foundation/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/conrad-n-hilton-foundation/1.jpg",
         "alt": "Conrad N. Hilton Foundation Headquarters view 1",
         "label": "Conrad N. Hilton Foundation Headquarters — 01"
       },
       {
-        "src": "/projects/conrad-n-hilton-foundation/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/conrad-n-hilton-foundation/2.jpg",
         "alt": "Conrad N. Hilton Foundation Headquarters view 2",
         "label": "Conrad N. Hilton Foundation Headquarters — 02"
       },
       {
-        "src": "/projects/conrad-n-hilton-foundation/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/conrad-n-hilton-foundation/3.jpg",
         "alt": "Conrad N. Hilton Foundation Headquarters view 3",
         "label": "Conrad N. Hilton Foundation Headquarters — 03"
       },
       {
-        "src": "/projects/conrad-n-hilton-foundation/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/conrad-n-hilton-foundation/4.jpg",
         "alt": "Conrad N. Hilton Foundation Headquarters view 4",
         "label": "Conrad N. Hilton Foundation Headquarters — 04"
       },
       {
-        "src": "/projects/conrad-n-hilton-foundation/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/conrad-n-hilton-foundation/5.jpg",
         "alt": "Conrad N. Hilton Foundation Headquarters view 5",
         "label": "Conrad N. Hilton Foundation Headquarters — 05"
       }
@@ -3124,30 +3124,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "Samitaur Constructs",
     "architect": "Eric Owen Moss Architects (EOMA)",
     "size": "180,548 SF",
-    "image": "/projects/wrapper/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/wrapper/1.jpg",
     "gallery": [
       {
-        "src": "/projects/wrapper/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/wrapper/1.jpg",
         "alt": "(W)rapper view 1",
         "label": "(W)rapper — 01"
       },
       {
-        "src": "/projects/wrapper/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/wrapper/2.jpg",
         "alt": "(W)rapper view 2",
         "label": "(W)rapper — 02"
       },
       {
-        "src": "/projects/wrapper/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/wrapper/3.jpg",
         "alt": "(W)rapper view 3",
         "label": "(W)rapper — 03"
       },
       {
-        "src": "/projects/wrapper/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/wrapper/4.jpg",
         "alt": "(W)rapper view 4",
         "label": "(W)rapper — 04"
       },
       {
-        "src": "/projects/wrapper/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/wrapper/5.jpg",
         "alt": "(W)rapper view 5",
         "label": "(W)rapper — 05"
       }
@@ -3202,15 +3202,15 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "Anaheim Real Estate Partners",
     "architect": "Populous Architects",
     "size": "104,321 SF",
-    "image": "/projects/ocvibe-concert-hall/1.png",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/ocvibe-concert-hall/1.png",
     "gallery": [
       {
-        "src": "/projects/ocvibe-concert-hall/1.png",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/ocvibe-concert-hall/1.png",
         "alt": "OCVibe Concert Hall view 1",
         "label": "OCVibe Concert Hall — 01"
       },
       {
-        "src": "/projects/ocvibe-concert-hall/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/ocvibe-concert-hall/2.jpg",
         "alt": "OCVibe Concert Hall view 2",
         "label": "OCVibe Concert Hall — 02"
       }
@@ -3245,30 +3245,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "The Music Center",
     "architect": "Rios Clementi Hale",
     "size": "45,000 SF",
-    "image": "/projects/music-center-plaza/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/music-center-plaza/1.jpg",
     "gallery": [
       {
-        "src": "/projects/music-center-plaza/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/music-center-plaza/1.jpg",
         "alt": "The Music Center Plaza view 1",
         "label": "The Music Center Plaza — 01"
       },
       {
-        "src": "/projects/music-center-plaza/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/music-center-plaza/2.jpg",
         "alt": "The Music Center Plaza view 2",
         "label": "The Music Center Plaza — 02"
       },
       {
-        "src": "/projects/music-center-plaza/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/music-center-plaza/3.jpg",
         "alt": "The Music Center Plaza view 3",
         "label": "The Music Center Plaza — 03"
       },
       {
-        "src": "/projects/music-center-plaza/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/music-center-plaza/4.jpg",
         "alt": "The Music Center Plaza view 4",
         "label": "The Music Center Plaza — 04"
       },
       {
-        "src": "/projects/music-center-plaza/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/music-center-plaza/5.jpg",
         "alt": "The Music Center Plaza view 5",
         "label": "The Music Center Plaza — 05"
       }
@@ -3312,30 +3312,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "architect": "Environetics & DCM",
     "size": "100,000 SF",
     "leedRating": "Gold",
-    "image": "/projects/coresite-data-center-phase-ii/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/coresite-data-center-phase-ii/1.jpg",
     "gallery": [
       {
-        "src": "/projects/coresite-data-center-phase-ii/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/coresite-data-center-phase-ii/1.jpg",
         "alt": "CoreSite SV4 Data Center view 1",
         "label": "CoreSite SV4 Data Center — 01"
       },
       {
-        "src": "/projects/coresite-data-center-phase-ii/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/coresite-data-center-phase-ii/2.jpg",
         "alt": "CoreSite SV4 Data Center view 2",
         "label": "CoreSite SV4 Data Center — 02"
       },
       {
-        "src": "/projects/coresite-data-center-phase-ii/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/coresite-data-center-phase-ii/3.jpg",
         "alt": "CoreSite SV4 Data Center view 3",
         "label": "CoreSite SV4 Data Center — 03"
       },
       {
-        "src": "/projects/coresite-data-center-phase-ii/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/coresite-data-center-phase-ii/4.jpg",
         "alt": "CoreSite SV4 Data Center view 4",
         "label": "CoreSite SV4 Data Center — 04"
       },
       {
-        "src": "/projects/coresite-data-center-phase-ii/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/coresite-data-center-phase-ii/5.jpg",
         "alt": "CoreSite SV4 Data Center view 5",
         "label": "CoreSite SV4 Data Center — 05"
       }
@@ -3371,30 +3371,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "architect": "Gensler",
     "size": "42,000 SF",
     "leedRating": "Silver",
-    "image": "/projects/television-academy-saban-media-center/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/television-academy-saban-media-center/1.jpg",
     "gallery": [
       {
-        "src": "/projects/television-academy-saban-media-center/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/television-academy-saban-media-center/1.jpg",
         "alt": "Television Academy Saban Media Center view 1",
         "label": "Television Academy Saban Media Center — 01"
       },
       {
-        "src": "/projects/television-academy-saban-media-center/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/television-academy-saban-media-center/2.jpg",
         "alt": "Television Academy Saban Media Center view 2",
         "label": "Television Academy Saban Media Center — 02"
       },
       {
-        "src": "/projects/television-academy-saban-media-center/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/television-academy-saban-media-center/3.jpg",
         "alt": "Television Academy Saban Media Center view 3",
         "label": "Television Academy Saban Media Center — 03"
       },
       {
-        "src": "/projects/television-academy-saban-media-center/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/television-academy-saban-media-center/4.jpg",
         "alt": "Television Academy Saban Media Center view 4",
         "label": "Television Academy Saban Media Center — 04"
       },
       {
-        "src": "/projects/television-academy-saban-media-center/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/television-academy-saban-media-center/5.jpg",
         "alt": "Television Academy Saban Media Center view 5",
         "label": "Television Academy Saban Media Center — 05"
       }
@@ -3447,30 +3447,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "CoreSite",
     "architect": "DCM Design",
     "size": "246,000 SF",
-    "image": "/projects/coresite-sv7/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/coresite-sv7/1.jpg",
     "gallery": [
       {
-        "src": "/projects/coresite-sv7/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/coresite-sv7/1.jpg",
         "alt": "CoreSite SV7 Data Center view 1",
         "label": "CoreSite SV7 Data Center — 01"
       },
       {
-        "src": "/projects/coresite-sv7/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/coresite-sv7/2.jpg",
         "alt": "CoreSite SV7 Data Center view 2",
         "label": "CoreSite SV7 Data Center — 02"
       },
       {
-        "src": "/projects/coresite-sv7/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/coresite-sv7/3.jpg",
         "alt": "CoreSite SV7 Data Center view 3",
         "label": "CoreSite SV7 Data Center — 03"
       },
       {
-        "src": "/projects/coresite-sv7/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/coresite-sv7/4.jpg",
         "alt": "CoreSite SV7 Data Center view 4",
         "label": "CoreSite SV7 Data Center — 04"
       },
       {
-        "src": "/projects/coresite-sv7/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/coresite-sv7/5.jpg",
         "alt": "CoreSite SV7 Data Center view 5",
         "label": "CoreSite SV7 Data Center — 05"
       }
@@ -3510,30 +3510,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "Castle & Cook Commercial",
     "architect": "Wimberly Allison Tong & Goo",
     "size": "60,000 sq. ft.",
-    "image": "/projects/four-seasons/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/four-seasons/1.jpg",
     "gallery": [
       {
-        "src": "/projects/four-seasons/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/four-seasons/1.jpg",
         "alt": "Four Seasons Hotel Spa & Athletic Facilities view 1",
         "label": "Four Seasons Hotel Spa & Athletic Facilities — 01"
       },
       {
-        "src": "/projects/four-seasons/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/four-seasons/2.jpg",
         "alt": "Four Seasons Hotel Spa & Athletic Facilities view 2",
         "label": "Four Seasons Hotel Spa & Athletic Facilities — 02"
       },
       {
-        "src": "/projects/four-seasons/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/four-seasons/3.jpg",
         "alt": "Four Seasons Hotel Spa & Athletic Facilities view 3",
         "label": "Four Seasons Hotel Spa & Athletic Facilities — 03"
       },
       {
-        "src": "/projects/four-seasons/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/four-seasons/4.jpg",
         "alt": "Four Seasons Hotel Spa & Athletic Facilities view 4",
         "label": "Four Seasons Hotel Spa & Athletic Facilities — 04"
       },
       {
-        "src": "/projects/four-seasons/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/four-seasons/5.jpg",
         "alt": "Four Seasons Hotel Spa & Athletic Facilities view 5",
         "label": "Four Seasons Hotel Spa & Athletic Facilities — 05"
       }
@@ -3575,10 +3575,10 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "location": "Los Angeles, CA",
     "owner": "Harvard-Westlake Middle School",
     "architect": "Jeffrey M. Kalban & Associates",
-    "image": "/projects/harvard-westlake-athletic-field/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/harvard-westlake-athletic-field/1.jpg",
     "gallery": [
       {
-        "src": "/projects/harvard-westlake-athletic-field/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/harvard-westlake-athletic-field/1.jpg",
         "alt": "Harvard-Westlake Athletic Field view 1",
         "label": "Harvard-Westlake Athletic Field — 01"
       }
@@ -3613,15 +3613,15 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "Oakwood School",
     "architect": "Levin & Associates Architects",
     "size": "56,000 SF",
-    "image": "/projects/oakwood-school-music-dance-and-athletic-center/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/oakwood-school-music-dance-and-athletic-center/1.jpg",
     "gallery": [
       {
-        "src": "/projects/oakwood-school-music-dance-and-athletic-center/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/oakwood-school-music-dance-and-athletic-center/1.jpg",
         "alt": "Oakwood School Music, Dance and Athletic Center view 1",
         "label": "Oakwood School Music, Dance and Athletic Center — 01"
       },
       {
-        "src": "/projects/oakwood-school-music-dance-and-athletic-center/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/oakwood-school-music-dance-and-athletic-center/2.jpg",
         "alt": "Oakwood School Music, Dance and Athletic Center view 2",
         "label": "Oakwood School Music, Dance and Athletic Center — 02"
       }
@@ -3655,30 +3655,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "location": "Santa Ana, CA",
     "owner": "Mater Dei High School",
     "architect": "WWCOT",
-    "image": "/projects/mater-dei-high-school-athletics-aquatics-facilities/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/mater-dei-high-school-athletics-aquatics-facilities/1.jpg",
     "gallery": [
       {
-        "src": "/projects/mater-dei-high-school-athletics-aquatics-facilities/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/mater-dei-high-school-athletics-aquatics-facilities/1.jpg",
         "alt": "Mater Dei High School Athletics & Aquatics Facilities view 1",
         "label": "Mater Dei High School Athletics & Aquatics Facilities — 01"
       },
       {
-        "src": "/projects/mater-dei-high-school-athletics-aquatics-facilities/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/mater-dei-high-school-athletics-aquatics-facilities/2.jpg",
         "alt": "Mater Dei High School Athletics & Aquatics Facilities view 2",
         "label": "Mater Dei High School Athletics & Aquatics Facilities — 02"
       },
       {
-        "src": "/projects/mater-dei-high-school-athletics-aquatics-facilities/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/mater-dei-high-school-athletics-aquatics-facilities/3.jpg",
         "alt": "Mater Dei High School Athletics & Aquatics Facilities view 3",
         "label": "Mater Dei High School Athletics & Aquatics Facilities — 03"
       },
       {
-        "src": "/projects/mater-dei-high-school-athletics-aquatics-facilities/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/mater-dei-high-school-athletics-aquatics-facilities/4.jpg",
         "alt": "Mater Dei High School Athletics & Aquatics Facilities view 4",
         "label": "Mater Dei High School Athletics & Aquatics Facilities — 04"
       },
       {
-        "src": "/projects/mater-dei-high-school-athletics-aquatics-facilities/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/mater-dei-high-school-athletics-aquatics-facilities/5.jpg",
         "alt": "Mater Dei High School Athletics & Aquatics Facilities view 5",
         "label": "Mater Dei High School Athletics & Aquatics Facilities — 05"
       }
@@ -3704,30 +3704,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "CoreSite",
     "architect": "DCM Design",
     "size": "137,000 SF",
-    "image": "/projects/coresite-sv6/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/coresite-sv6/1.jpg",
     "gallery": [
       {
-        "src": "/projects/coresite-sv6/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/coresite-sv6/1.jpg",
         "alt": "CoreSite SV6 Data Center view 1",
         "label": "CoreSite SV6 Data Center — 01"
       },
       {
-        "src": "/projects/coresite-sv6/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/coresite-sv6/2.jpg",
         "alt": "CoreSite SV6 Data Center view 2",
         "label": "CoreSite SV6 Data Center — 02"
       },
       {
-        "src": "/projects/coresite-sv6/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/coresite-sv6/3.jpg",
         "alt": "CoreSite SV6 Data Center view 3",
         "label": "CoreSite SV6 Data Center — 03"
       },
       {
-        "src": "/projects/coresite-sv6/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/coresite-sv6/4.jpg",
         "alt": "CoreSite SV6 Data Center view 4",
         "label": "CoreSite SV6 Data Center — 04"
       },
       {
-        "src": "/projects/coresite-sv6/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/coresite-sv6/5.jpg",
         "alt": "CoreSite SV6 Data Center view 5",
         "label": "CoreSite SV6 Data Center — 05"
       }
@@ -3759,30 +3759,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "architect": "Gruen Associates",
     "size": "92,000 SF",
     "leedRating": "Silver",
-    "image": "/projects/marlborough-school-resource-center/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/marlborough-school-resource-center/1.jpg",
     "gallery": [
       {
-        "src": "/projects/marlborough-school-resource-center/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/marlborough-school-resource-center/1.jpg",
         "alt": "Marlborough School Resource Center view 1",
         "label": "Marlborough School Resource Center — 01"
       },
       {
-        "src": "/projects/marlborough-school-resource-center/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/marlborough-school-resource-center/2.jpg",
         "alt": "Marlborough School Resource Center view 2",
         "label": "Marlborough School Resource Center — 02"
       },
       {
-        "src": "/projects/marlborough-school-resource-center/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/marlborough-school-resource-center/3.jpg",
         "alt": "Marlborough School Resource Center view 3",
         "label": "Marlborough School Resource Center — 03"
       },
       {
-        "src": "/projects/marlborough-school-resource-center/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/marlborough-school-resource-center/4.jpg",
         "alt": "Marlborough School Resource Center view 4",
         "label": "Marlborough School Resource Center — 04"
       },
       {
-        "src": "/projects/marlborough-school-resource-center/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/marlborough-school-resource-center/5.jpg",
         "alt": "Marlborough School Resource Center view 5",
         "label": "Marlborough School Resource Center — 05"
       }
@@ -3825,30 +3825,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "City of Beverly Hills",
     "architect": "International Parking Design",
     "size": "261,000 SF",
-    "image": "/projects/crescent-drive-parking-garage/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/crescent-drive-parking-garage/1.jpg",
     "gallery": [
       {
-        "src": "/projects/crescent-drive-parking-garage/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/crescent-drive-parking-garage/1.jpg",
         "alt": "Crescent Drive Parking Garage view 1",
         "label": "Crescent Drive Parking Garage — 01"
       },
       {
-        "src": "/projects/crescent-drive-parking-garage/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/crescent-drive-parking-garage/2.jpg",
         "alt": "Crescent Drive Parking Garage view 2",
         "label": "Crescent Drive Parking Garage — 02"
       },
       {
-        "src": "/projects/crescent-drive-parking-garage/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/crescent-drive-parking-garage/3.jpg",
         "alt": "Crescent Drive Parking Garage view 3",
         "label": "Crescent Drive Parking Garage — 03"
       },
       {
-        "src": "/projects/crescent-drive-parking-garage/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/crescent-drive-parking-garage/4.jpg",
         "alt": "Crescent Drive Parking Garage view 4",
         "label": "Crescent Drive Parking Garage — 04"
       },
       {
-        "src": "/projects/crescent-drive-parking-garage/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/crescent-drive-parking-garage/5.jpg",
         "alt": "Crescent Drive Parking Garage view 5",
         "label": "Crescent Drive Parking Garage — 05"
       }
@@ -3887,30 +3887,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "owner": "Maguire Partners",
     "architect": "Gensler",
     "size": "250,000 SF",
-    "image": "/projects/waters-edge/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/waters-edge/1.jpg",
     "gallery": [
       {
-        "src": "/projects/waters-edge/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/waters-edge/1.jpg",
         "alt": "Water’s Edge view 1",
         "label": "Water’s Edge — 01"
       },
       {
-        "src": "/projects/waters-edge/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/waters-edge/2.jpg",
         "alt": "Water’s Edge view 2",
         "label": "Water’s Edge — 02"
       },
       {
-        "src": "/projects/waters-edge/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/waters-edge/3.jpg",
         "alt": "Water’s Edge view 3",
         "label": "Water’s Edge — 03"
       },
       {
-        "src": "/projects/waters-edge/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/waters-edge/4.jpg",
         "alt": "Water’s Edge view 4",
         "label": "Water’s Edge — 04"
       },
       {
-        "src": "/projects/waters-edge/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/waters-edge/5.jpg",
         "alt": "Water’s Edge view 5",
         "label": "Water’s Edge — 05"
       }
@@ -3941,25 +3941,25 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "architect": "o2 Architecture",
     "size": "15 Acres",
     "leedRating": "Platinum",
-    "image": "/projects/annenberg-sunnylands-administration-operations-campus/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/annenberg-sunnylands-administration-operations-campus/1.jpg",
     "gallery": [
       {
-        "src": "/projects/annenberg-sunnylands-administration-operations-campus/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/annenberg-sunnylands-administration-operations-campus/1.jpg",
         "alt": "Annenberg Sunnylands Administration & Operations Campus view 1",
         "label": "Annenberg Sunnylands Administration & Operations Campus — 01"
       },
       {
-        "src": "/projects/annenberg-sunnylands-administration-operations-campus/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/annenberg-sunnylands-administration-operations-campus/3.jpg",
         "alt": "Annenberg Sunnylands Administration & Operations Campus view 3",
         "label": "Annenberg Sunnylands Administration & Operations Campus — 03"
       },
       {
-        "src": "/projects/annenberg-sunnylands-administration-operations-campus/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/annenberg-sunnylands-administration-operations-campus/4.jpg",
         "alt": "Annenberg Sunnylands Administration & Operations Campus view 4",
         "label": "Annenberg Sunnylands Administration & Operations Campus — 04"
       },
       {
-        "src": "/projects/annenberg-sunnylands-administration-operations-campus/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/annenberg-sunnylands-administration-operations-campus/5.jpg",
         "alt": "Annenberg Sunnylands Administration & Operations Campus view 5",
         "label": "Annenberg Sunnylands Administration & Operations Campus — 05"
       }
@@ -4012,30 +4012,30 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "architect": "Teng & Associates",
     "size": "48,000 SF",
     "leedRating": "Gold",
-    "image": "/projects/coresite-phase-i/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/coresite-phase-i/1.jpg",
     "gallery": [
       {
-        "src": "/projects/coresite-phase-i/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/coresite-phase-i/1.jpg",
         "alt": "CoreSite SV3 Data Center view 1",
         "label": "CoreSite SV3 Data Center — 01"
       },
       {
-        "src": "/projects/coresite-phase-i/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/coresite-phase-i/2.jpg",
         "alt": "CoreSite SV3 Data Center view 2",
         "label": "CoreSite SV3 Data Center — 02"
       },
       {
-        "src": "/projects/coresite-phase-i/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/coresite-phase-i/3.jpg",
         "alt": "CoreSite SV3 Data Center view 3",
         "label": "CoreSite SV3 Data Center — 03"
       },
       {
-        "src": "/projects/coresite-phase-i/4.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/coresite-phase-i/4.jpg",
         "alt": "CoreSite SV3 Data Center view 4",
         "label": "CoreSite SV3 Data Center — 04"
       },
       {
-        "src": "/projects/coresite-phase-i/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/coresite-phase-i/5.jpg",
         "alt": "CoreSite SV3 Data Center view 5",
         "label": "CoreSite SV3 Data Center — 05"
       }
@@ -4071,25 +4071,25 @@ export const EXTRACTED_PROJECTS: Project[] = [
     "architect": "Choate Parking Consultants",
     "size": "150,071 SF",
     "leedRating": "Gold",
-    "image": "/projects/the-broad-parking-structure/1.jpg",
+    "image": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/the-broad-parking-structure/1.jpg",
     "gallery": [
       {
-        "src": "/projects/the-broad-parking-structure/1.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/the-broad-parking-structure/1.jpg",
         "alt": "The Broad Parking Structure view 1",
         "label": "The Broad Parking Structure — 01"
       },
       {
-        "src": "/projects/the-broad-parking-structure/2.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/the-broad-parking-structure/2.jpg",
         "alt": "The Broad Parking Structure view 2",
         "label": "The Broad Parking Structure — 02"
       },
       {
-        "src": "/projects/the-broad-parking-structure/3.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/the-broad-parking-structure/3.jpg",
         "alt": "The Broad Parking Structure view 3",
         "label": "The Broad Parking Structure — 03"
       },
       {
-        "src": "/projects/the-broad-parking-structure/5.jpg",
+        "src": "https://igywt2syy2bdqujz.public.blob.vercel-storage.com/projects/the-broad-parking-structure/5.jpg",
         "alt": "The Broad Parking Structure view 5",
         "label": "The Broad Parking Structure — 05"
       }

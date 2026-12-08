@@ -7,6 +7,15 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    unoptimized: process.env.NODE_ENV === "development",
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "igywt2syy2bdqujz.public.blob.vercel-storage.com",
+      },
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {

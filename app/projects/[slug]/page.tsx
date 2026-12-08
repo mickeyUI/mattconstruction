@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import ImageCarousel from "../../components/ImageCarousel";
 import ProjectHighlights from "../../components/ProjectHighlights";
 import ScrollToTopInstant from "../../components/ScrollToTopInstant";
@@ -76,10 +77,24 @@ function groupAwardsByYear(
 }
 
 /**
- * Renders the full architectural case-study detail page for a project, including its
- * cross-fade image carousel, key metrics band, project dossier, narrative, and awards.
+ * Renders a lightweight loading shell while dynamic project params resolve inside Suspense.
  */
-export default async function ProjectDetailPage({
+function ProjectDetailSkeleton() {
+  return (
+    <div className="mx-auto w-full max-w-[1800px] animate-pulse">
+      <div className="aspect-[16/9] max-h-[82vh] w-full rounded-2xl bg-neutral-900" />
+      <div className="mt-8 space-y-4 sm:mt-10">
+        <div className="h-3 w-40 bg-neutral-800" />
+        <div className="h-12 w-2/3 bg-neutral-800" />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Awaits the route slug inside a Suspense boundary and renders the project case-study body.
+ */
+async function ProjectDetailContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -97,16 +112,14 @@ export default async function ProjectDetailPage({
   const awardGroups = groupAwardsByYear(project.awards);
 
   return (
-    <main className="min-h-screen bg-neutral-950 px-3 pt-20 pb-12 text-stone-100 sm:px-5 sm:pt-24 sm:pb-16 lg:px-6">
-      <ScrollToTopInstant />
-      <div className="mx-auto w-full max-w-[1800px]">
-        {/* Near-full-width cross-fade gallery right below the navbar */}
-        <ImageCarousel
-          slides={project.gallery}
-          ariaLabel={`${project.title} gallery`}
-          sizes="(max-width: 1024px) 100vw, 96vw"
-          className="aspect-[16/9] max-h-[82vh] w-full rounded-2xl bg-neutral-900"
-        />
+    <div className="mx-auto w-full max-w-[1800px]">
+      {/* Near-full-width cross-fade gallery right below the navbar */}
+      <ImageCarousel
+        slides={project.gallery}
+        ariaLabel={`${project.title} gallery`}
+        sizes="(max-width: 1024px) 100vw, 96vw"
+        className="aspect-[16/9] max-h-[82vh] w-full rounded-2xl bg-neutral-900"
+      />
 
         {/* Title, location, and category block below the carousel */}
         <header className="mt-8 flex flex-col justify-between gap-4 sm:mt-10 sm:flex-row sm:items-end">
@@ -242,7 +255,25 @@ export default async function ProjectDetailPage({
             </span>
           </Link>
         </footer>
-      </div>
+    </div>
+  );
+}
+
+/**
+ * Renders the full architectural case-study detail page shell for a project, wrapping
+ * param-dependent content in Suspense for instant App Shell navigation.
+ */
+export default function ProjectDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <main className="min-h-screen bg-neutral-950 px-3 pt-20 pb-12 text-stone-100 sm:px-5 sm:pt-24 sm:pb-16 lg:px-6">
+      <ScrollToTopInstant />
+      <Suspense fallback={<ProjectDetailSkeleton />}>
+        <ProjectDetailContent params={params} />
+      </Suspense>
     </main>
   );
 }

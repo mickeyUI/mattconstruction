@@ -39,6 +39,7 @@ function ArchiveProjectCard({ project }: { project: Project }) {
         src={project.image}
         alt={`${project.title} in ${project.location}`}
         fill
+        decoding="async"
         sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
         className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
       />
@@ -56,7 +57,7 @@ function ArchiveProjectCard({ project }: { project: Project }) {
         <span className="font-mono text-[11px] tracking-[0.16em] text-stone-200/90 uppercase">
           {project.location}
         </span>
-        <span className="rounded-full border border-white/15 bg-neutral-950/70 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-stone-300 uppercase backdrop-blur-xs">
+        <span className="rounded-full border border-white/15 bg-neutral-950/90 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-stone-300 uppercase">
           {project.category}
         </span>
       </div>
@@ -151,6 +152,7 @@ function LazyCategorySection({
       ref={sectionRef}
       id={id}
       aria-labelledby={`${id}-heading`}
+      style={{ contentVisibility: "auto", containIntrinsicSize: "auto 500px" }}
       className="scroll-mt-28"
     >
       <div className="mb-6 flex items-baseline justify-between border-b border-white/10 pb-4">
