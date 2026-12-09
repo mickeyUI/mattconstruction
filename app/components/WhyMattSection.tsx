@@ -67,7 +67,7 @@ export default function WhyMattSection() {
     <section
       id="why-matt"
       aria-labelledby="why-matt-heading"
-      className="relative z-10 w-full scroll-mt-20 bg-neutral-950 px-4 pt-8 pb-28 sm:px-8 sm:pt-12 sm:pb-36 lg:px-12"
+      className="relative z-10 w-full scroll-mt-20 bg-background px-4 pt-8 pb-28 sm:px-8 sm:pt-12 sm:pb-36 lg:px-12"
     >
       <div className="mx-auto max-w-[1680px]">
         <motion.header

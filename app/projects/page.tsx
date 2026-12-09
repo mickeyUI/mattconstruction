@@ -14,7 +14,7 @@ export const metadata: Metadata = {
  */
 export default function ProjectsPage() {
   return (
-    <main className="min-h-screen bg-neutral-950 px-3 pt-28 pb-24 text-stone-100 sm:px-5 sm:pt-32 sm:pb-32 lg:px-6">
+    <main className="min-h-screen bg-background px-3 pt-28 pb-24 text-stone-100 sm:px-5 sm:pt-32 sm:pb-32 lg:px-6">
       <div className="mx-auto w-full max-w-[1680px]">
         <header className="mb-10 flex flex-col justify-between gap-6 sm:mb-12 sm:flex-row sm:items-end">
           <div>

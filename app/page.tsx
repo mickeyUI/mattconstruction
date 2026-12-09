@@ -12,7 +12,7 @@ import { HERO_SEQUENCE_BEATS, VDC_SEQUENCE_BEATS } from "./data/sequences";
  */
 export default function Home() {
   return (
-    <main className="w-full bg-neutral-950">
+    <main className="w-full bg-background">
       <ScrollSequenceCanvas
         framesDir="/frames"
         totalFrames={207}

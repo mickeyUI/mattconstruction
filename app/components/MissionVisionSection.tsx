@@ -176,7 +176,7 @@ export default function MissionVisionSection() {
     <section
       id="mission"
       aria-labelledby="mission-vision-heading"
-      className="relative z-10 w-full scroll-mt-20 bg-neutral-950"
+      className="relative z-10 w-full scroll-mt-20 bg-background"
     >
       {/* Part 1: Scroll-Illuminated Manifesto over AMMP photography */}
       <div ref={manifestoRef} className="relative h-[190vh] w-full">
@@ -199,7 +199,7 @@ export default function MissionVisionSection() {
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-neutral-950 via-transparent to-neutral-950"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background via-transparent to-background"
             aria-hidden="true"
           />
 

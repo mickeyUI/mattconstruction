@@ -88,7 +88,7 @@ export default function ProjectsSection() {
       id="projects"
       role="region"
       aria-labelledby="selected-projects-heading"
-      className="relative z-10 w-full scroll-mt-20 bg-neutral-950 px-3 pt-8 pb-24 sm:px-5 sm:pt-12 sm:pb-32 lg:px-6"
+      className="relative z-10 w-full scroll-mt-20 bg-background px-3 pt-8 pb-24 sm:px-5 sm:pt-12 sm:pb-32 lg:px-6"
     >
       <div className="mx-auto max-w-[1680px]">
         <motion.header

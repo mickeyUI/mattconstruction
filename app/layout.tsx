@@ -34,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${spaceGrotesk.variable} ${dmSans.variable} ${geistMono.variable} antialiased`}
     >
-      <body className="min-h-screen bg-neutral-950 font-sans text-stone-100">
+      <body className="min-h-screen bg-background font-sans text-stone-100">
         <SmoothScrollProvider>
           <MotionProvider>
             <Navbar />

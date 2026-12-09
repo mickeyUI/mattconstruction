@@ -434,7 +434,7 @@ export default function ScrollSequenceCanvas({
       id={id}
       ref={containerRef}
       aria-label={ariaLabel}
-      className={`relative w-full bg-neutral-950 ${heightClass}`}
+      className={`relative w-full bg-background ${heightClass}`}
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         <canvas
@@ -542,7 +542,7 @@ export default function ScrollSequenceCanvas({
         {/* Preloader overlay shown until initial keyframes are decoded */}
         {!lazyLoad && (
           <div
-            className={`pointer-events-none fixed inset-0 z-20 flex flex-col items-center justify-center bg-neutral-950/85 backdrop-blur-xs transition-opacity duration-500 ${
+            className={`pointer-events-none fixed inset-0 z-20 flex flex-col items-center justify-center bg-background/90 backdrop-blur-xs transition-opacity duration-500 ${
               isReady ? "opacity-0" : "opacity-100"
             }`}
             aria-live="polite"

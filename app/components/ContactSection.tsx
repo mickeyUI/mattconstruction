@@ -88,7 +88,7 @@ export default function ContactSection() {
     <footer
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative z-10 w-full border-t border-white/10 bg-neutral-950 px-4 pt-20 pb-12 sm:px-8 sm:pt-28 lg:px-12"
+      className="relative z-10 w-full border-t border-white/10 bg-background px-4 pt-20 pb-12 sm:px-8 sm:pt-28 lg:px-12"
     >
       <div className="mx-auto max-w-[1680px]">
         {/* Monumental Contact Header */}

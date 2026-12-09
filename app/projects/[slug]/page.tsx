@@ -269,7 +269,7 @@ export default function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <main className="min-h-screen bg-neutral-950 px-3 pt-20 pb-12 text-stone-100 sm:px-5 sm:pt-24 sm:pb-16 lg:px-6">
+    <main className="min-h-screen bg-background px-3 pt-20 pb-12 text-stone-100 sm:px-5 sm:pt-24 sm:pb-16 lg:px-6">
       <ScrollToTopInstant />
       <Suspense fallback={<ProjectDetailSkeleton />}>
         <ProjectDetailContent params={params} />

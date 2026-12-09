@@ -98,8 +98,8 @@ export default function Navbar() {
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         className={`fixed inset-x-0 top-0 z-30 transition-all duration-300 ${
           isScrolled
-            ? "border-b border-white/10 bg-neutral-950/80 backdrop-blur-md"
-            : "border-b border-transparent bg-gradient-to-b from-neutral-950/65 to-transparent"
+            ? "border-b border-white/10 bg-background/80 backdrop-blur-md"
+            : "border-b border-transparent bg-gradient-to-b from-background/65 to-transparent"
         }`}
       >
         <div className="mx-auto flex max-w-[1680px] items-center justify-between px-4 py-3 sm:px-8 lg:px-12">
@@ -165,7 +165,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-neutral-950/98 px-6 pt-28 pb-10 backdrop-blur-lg md:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-background/98 px-6 pt-28 pb-10 backdrop-blur-lg md:hidden"
           >
             <nav
               aria-label="Mobile navigation"
